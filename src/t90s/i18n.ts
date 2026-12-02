@@ -74,6 +74,41 @@ export interface TranslationDictionary {
   partsCount: string;
   activeModeLabel: string;
   exportOfflineHtml: string;
+  navSimulator: string;
+  navAcademy: string;
+  academyModuleBadge: string;
+  academyTitle: string;
+  academyModuleTitle: string;
+  academyLessonsLabel: string;
+  academyProgressLabel: string;
+  academyCompletedBadge: string;
+  academyMarkComplete: string;
+  academyCompletedAction: string;
+  academyPrevLesson: string;
+  academyNextLesson: string;
+  academyBackToAcademy: string;
+  academyContextBanner: string;
+  academyObjectives: string;
+  academyVisualDemo: string;
+  academyExplanation: string;
+  academyComponents3D: string;
+  academyInspectIn3D: string;
+  academyIsolateIn3D: string;
+  academyXrayHullIn3D: string;
+  academyModeled3D: string;
+  academySchematicOnly: string;
+  academyTerminology: string;
+  academyKnowledgeCheck: string;
+  academyCheckAnswer: string;
+  academyRetryQuiz: string;
+  academyCorrect: string;
+  academyIncorrect: string;
+  academyQuizScore: string;
+  academyPlay: string;
+  academyPause: string;
+  academyRestart: string;
+  academyNextStage: string;
+  academyConceptualNotice: string;
 }
 
 export const I18N: Record<Language, TranslationDictionary> = {
@@ -165,6 +200,41 @@ export const I18N: Record<Language, TranslationDictionary> = {
     partsCount: 'sub-assemblies',
     activeModeLabel: 'Active Modes',
     exportOfflineHtml: 'Offline Ready',
+    navSimulator: '3D Teardown Simulator',
+    navAcademy: 'Technical Academy',
+    academyModuleBadge: 'TECHNICAL ACADEMY → ENGINE & POWERTRAIN',
+    academyTitle: 'Technical Academy',
+    academyModuleTitle: 'Engine & Powertrain',
+    academyLessonsLabel: 'Curriculum Lessons',
+    academyProgressLabel: 'Module Progress',
+    academyCompletedBadge: 'Completed',
+    academyMarkComplete: 'Mark Lesson Complete',
+    academyCompletedAction: 'Lesson Completed',
+    academyPrevLesson: 'Previous Lesson',
+    academyNextLesson: 'Next Lesson',
+    academyBackToAcademy: 'Return to Technical Academy',
+    academyContextBanner: 'Inspecting from Technical Academy',
+    academyObjectives: 'Learning Objectives',
+    academyVisualDemo: 'Interactive Technical Demonstration',
+    academyExplanation: 'Engineering Explanation',
+    academyComponents3D: 'Related 3D Vehicle Assemblies',
+    academyInspectIn3D: 'Inspect in 3D',
+    academyIsolateIn3D: 'Isolate in 3D',
+    academyXrayHullIn3D: 'Open with Hull X-Ray',
+    academyModeled3D: 'Modeled in 3D Tank',
+    academySchematicOnly: 'Conceptual Schematic Only',
+    academyTerminology: 'Key Bilingual Terminology',
+    academyKnowledgeCheck: 'Knowledge Check',
+    academyCheckAnswer: 'Verify Selection',
+    academyRetryQuiz: 'Retry Question',
+    academyCorrect: 'Correct',
+    academyIncorrect: 'Review Concept',
+    academyQuizScore: 'Lesson Quiz Score',
+    academyPlay: 'Play',
+    academyPause: 'Pause',
+    academyRestart: 'Restart',
+    academyNextStage: 'Next Stage',
+    academyConceptualNotice: 'Conceptual educational visualization — undocumented internal pressures, clearances, and timing parameters are omitted.',
   },
   ar: {
     appTitle: 'محاكي التفكيك ثلاثي الأبعاد T-90S',
@@ -254,5 +324,40 @@ export const I18N: Record<Language, TranslationDictionary> = {
     partsCount: 'مكونات فرعية',
     activeModeLabel: 'الأوضاع النشطة',
     exportOfflineHtml: 'جاهز دون اتصال',
+    navSimulator: 'محاكي التفكيك ثلاثي الأبعاد',
+    navAcademy: 'الأكاديمية التقنية',
+    academyModuleBadge: 'الأكاديمية التقنية ← المحرك ومجموعة نقل الحركة',
+    academyTitle: 'الأكاديمية التقنية',
+    academyModuleTitle: 'المحرك ومجموعة نقل الحركة',
+    academyLessonsLabel: 'دروس المنهج',
+    academyProgressLabel: 'تقدم الوحدة',
+    academyCompletedBadge: 'مكتمل',
+    academyMarkComplete: 'تحديد الدرس كمكتمل',
+    academyCompletedAction: 'تم إكمال الدرس',
+    academyPrevLesson: 'الدرس السابق',
+    academyNextLesson: 'الدرس التالي',
+    academyBackToAcademy: 'العودة إلى الأكاديمية التقنية',
+    academyContextBanner: 'معاينة مرتبطة بالأكاديمية التقنية',
+    academyObjectives: 'أهداف التعلم',
+    academyVisualDemo: 'العرض التقني التفاعلي',
+    academyExplanation: 'الشرح الهندسي',
+    academyComponents3D: 'المجموعات المرتبطة في النموذج ثلاثي الأبعاد',
+    academyInspectIn3D: 'فحص في العرض ثلاثي الأبعاد',
+    academyIsolateIn3D: 'عزل في العرض ثلاثي الأبعاد',
+    academyXrayHullIn3D: 'عرض مع شفافية البدن',
+    academyModeled3D: 'منمذج ثلاثي الأبعاد',
+    academySchematicOnly: 'مخطط مفاهيمي توضيحي',
+    academyTerminology: 'المصطلحات الفنية ثنائية اللغة',
+    academyKnowledgeCheck: 'اختبار الفهم السريع',
+    academyCheckAnswer: 'تحقق من الإجابة',
+    academyRetryQuiz: 'إعادة المحاولة',
+    academyCorrect: 'إجابة صحيحة',
+    academyIncorrect: 'مراجعة المفهوم',
+    academyQuizScore: 'نتيجة الاختبار',
+    academyPlay: 'تشغيل',
+    academyPause: 'إيقاف مؤقت',
+    academyRestart: 'إعادة البدء',
+    academyNextStage: 'المرحلة التالية',
+    academyConceptualNotice: 'تمثيل تعليمي مفاهيمي — القيم الداخلية غير الموثقة مثل الضغوط والخلوصات وتوقيت الحقن غير مدرجة.',
   },
 };

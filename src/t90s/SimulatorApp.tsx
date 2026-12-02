@@ -1,5 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Globe, PanelLeftClose, PanelLeftOpen, Settings } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Box,
+  Globe,
+  GraduationCap,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+} from 'lucide-react';
+import { TechnicalAcademyView } from './academy/components/TechnicalAcademyView';
+import { ENGINE_POWERTRAIN_LESSONS } from './academy/lessonsData';
 import { audioController } from './audio';
 import { LEARNING_CHAPTERS } from './chapters';
 import { BottomTimeline } from './components/BottomTimeline';
@@ -10,11 +21,17 @@ import { ViewportOverlay } from './components/ViewportOverlay';
 import { T90SEngine } from './engine';
 import { I18N } from './i18n';
 import { METADATA_BY_ID } from './registryData';
-import type { CalloutScreenPin, CameraPresetId, Language } from './types';
+import type { AppSection, CalloutScreenPin, CameraPresetId, Language } from './types';
 
 export const SimulatorApp: React.FC = () => {
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<T90SEngine | null>(null);
+
+  // Section & Technical Academy Navigation
+  const [activeSection, setActiveSection] = useState<AppSection>('simulator');
+  const [academyLessonIndex, setAcademyLessonIndex] = useState(0);
+  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(() => new Set());
+  const [academyReturnLessonIndex, setAcademyReturnLessonIndex] = useState<number | null>(null);
 
   // Language & Layout
   const [lang, setLang] = useState<Language>('en');
@@ -323,6 +340,75 @@ export const SimulatorApp: React.FC = () => {
     setLang((prev) => (prev === 'en' ? 'ar' : 'en'));
   };
 
+  const handleSwitchSection = (nextSection: AppSection) => {
+    if (nextSection === activeSection) return;
+    audioController.playClick(660);
+    audioController.stopSpeaking();
+    setActiveSection(nextSection);
+    if (nextSection === 'simulator') {
+      requestAnimationFrame(() => {
+        engineRef.current?.resizeAndRender();
+      });
+    }
+  };
+
+  const handleInspectFromAcademy = (
+    assemblyId: string,
+    opts?: { isolate?: boolean; xrayHull?: boolean }
+  ) => {
+    audioController.playSelect();
+    audioController.stopSpeaking();
+    setTourPlaying(false);
+    setIsGuidedTour(false);
+    setAcademyReturnLessonIndex(academyLessonIndex);
+    setActiveSection('simulator');
+
+    const eng = engineRef.current;
+    if (eng) {
+      if (opts?.isolate) {
+        setIsolatedId(assemblyId);
+        eng.setIsolated(assemblyId);
+      } else {
+        setIsolatedId(null);
+        eng.setIsolated(null);
+      }
+
+      if (opts?.xrayHull) {
+        setXrayExterior(true);
+        eng.setXrayExterior(true);
+      }
+
+      setSelectedId(assemblyId);
+      setSubsystemExplode(0);
+      eng.setSubsystemExplode(assemblyId, 0);
+      eng.setSelected(assemblyId, false);
+
+      requestAnimationFrame(() => {
+        eng.resizeAndRender();
+        eng.focusAssembly(assemblyId);
+      });
+    }
+  };
+
+  const handleToggleLessonComplete = (lessonId: string) => {
+    audioController.playModeToggle();
+    setCompletedLessonIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(lessonId)) next.delete(lessonId);
+      else next.add(lessonId);
+      return next;
+    });
+  };
+
+  const handleMarkLessonComplete = (lessonId: string) => {
+    setCompletedLessonIds((prev) => {
+      if (prev.has(lessonId)) return prev;
+      const next = new Set(prev);
+      next.add(lessonId);
+      return next;
+    });
+  };
+
   const selectedMeta = selectedId ? METADATA_BY_ID[selectedId] : null;
   const speechAvailable = audioController.hasVoiceForLanguage(lang);
 
@@ -332,44 +418,74 @@ export const SimulatorApp: React.FC = () => {
       className="w-screen h-screen flex flex-col bg-[#F4F3EF] text-[#1A1B1E] overflow-hidden"
     >
       {/* TOP BAR */}
-      <header className="h-[48px] shrink-0 bg-[#FAF9F6] border-b border-[#D8D5CC] px-4 flex items-center justify-between gap-4 select-none z-20">
+      <header className="h-[48px] shrink-0 bg-[#FAF9F6] border-b border-[#D8D5CC] px-3.5 flex items-center justify-between gap-3 select-none z-20">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-2.5 h-2.5 bg-[#FF4D1C] shrink-0" aria-hidden="true" />
-          <h1 className="text-[14px] font-semibold tracking-tight text-[#1A1B1E] whitespace-nowrap shrink-0">
-            {t.appTitle}
-          </h1>
-          <span className="hidden md:inline text-[#B8B4A8]" aria-hidden="true">
-            ·
-          </span>
-          <span className="hidden md:inline text-[12px] text-[#5C5E64] truncate">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-2.5 h-2.5 bg-[#FF4D1C] shrink-0" aria-hidden="true" />
+            <h1 className="text-[13.5px] font-semibold tracking-tight text-[#1A1B1E] whitespace-nowrap shrink-0">
+              {t.appTitle}
+            </h1>
+          </div>
+
+          {/* MAIN SECTION SWITCHER */}
+          <nav className="flex items-center border border-[#D8D5CC] bg-[#F4F3EF] shrink-0" aria-label="Main Navigation">
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('simulator')}
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold border-e border-[#D8D5CC] transition-colors whitespace-nowrap ${
+                activeSection === 'simulator'
+                  ? 'bg-[#1A1B1E] text-white'
+                  : 'text-[#1A1B1E] hover:bg-[#ECEAE3]'
+              }`}
+            >
+              <Box className="w-3.5 h-3.5 text-[#FF4D1C]" />
+              <span>{t.navSimulator}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('academy')}
+              className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                activeSection === 'academy'
+                  ? 'bg-[#1A1B1E] text-white'
+                  : 'text-[#1A1B1E] hover:bg-[#ECEAE3]'
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5 text-[#0284C7]" />
+              <span>{t.navAcademy}</span>
+            </button>
+          </nav>
+
+          <span className="hidden xl:inline text-[11.5px] text-[#5C5E64] truncate">
             {t.variantNotice}
           </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {selectedMeta && (
-            <span className="hidden lg:inline font-mono-tech text-[11px] text-[#5C5E64] me-2" dir="ltr">
+          {activeSection === 'simulator' && selectedMeta && (
+            <span className="hidden xl:inline font-mono-tech text-[11px] text-[#5C5E64] me-1" dir="ltr">
               {selectedMeta.id}
             </span>
           )}
 
-          <button
-            type="button"
-            onClick={() => {
-              audioController.playClick();
-              setSidebarsVisible((v) => !v);
-            }}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] text-[#1A1B1E] whitespace-nowrap shrink-0"
-          >
-            {sidebarsVisible ? (
-              <PanelLeftClose className="w-3.5 h-3.5" />
-            ) : (
-              <PanelLeftOpen className="w-3.5 h-3.5" />
-            )}
-            <span className="hidden sm:inline">
-              {sidebarsVisible ? t.hudHideSidebars : t.hudShowSidebars}
-            </span>
-          </button>
+          {activeSection === 'simulator' && (
+            <button
+              type="button"
+              onClick={() => {
+                audioController.playClick();
+                setSidebarsVisible((v) => !v);
+              }}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] text-[#1A1B1E] whitespace-nowrap shrink-0"
+            >
+              {sidebarsVisible ? (
+                <PanelLeftClose className="w-3.5 h-3.5" />
+              ) : (
+                <PanelLeftOpen className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden sm:inline">
+                {sidebarsVisible ? t.hudHideSidebars : t.hudShowSidebars}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -433,8 +549,56 @@ export const SimulatorApp: React.FC = () => {
         onToggleAutoFocus={() => setAutoFocusEnabled((v) => !v)}
       />
 
-      {/* MAIN WORKSPACE */}
-      <div className="flex-1 min-h-0 flex overflow-hidden">
+      {/* PRESERVED 3D SIMULATOR WORKSPACE */}
+      <div
+        className={
+          activeSection === 'simulator'
+            ? 'flex-1 min-h-0 flex flex-col overflow-hidden'
+            : 'hidden'
+        }
+      >
+        {academyReturnLessonIndex !== null && (
+          <div className="shrink-0 bg-[#1A1B1E] text-white px-4 py-1.5 border-b border-[#D8D5CC] flex items-center justify-between gap-3 text-[11.5px]">
+            <div className="flex items-center gap-2 min-w-0">
+              <GraduationCap className="w-3.5 h-3.5 text-[#FF4D1C] shrink-0" />
+              <span className="font-semibold text-[#FF4D1C] shrink-0">
+                {t.academyContextBanner}:
+              </span>
+              <span className="truncate text-[#FAF9F6]">
+                {ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.number} ·{' '}
+                {lang === 'ar'
+                  ? ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.titleAr
+                  : ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.titleEn}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setAcademyLessonIndex(academyReturnLessonIndex);
+                  handleSwitchSection('academy');
+                }}
+                className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#FF4D1C] hover:bg-[#0284C7] text-white transition-colors"
+              >
+                {lang === 'ar' ? (
+                  <ArrowRight className="w-3.5 h-3.5" />
+                ) : (
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                )}
+                <span>{t.academyBackToAcademy}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAcademyReturnLessonIndex(null)}
+                className="px-2 py-1 text-[11px] text-[#B8B4A8] hover:text-white"
+              >
+                {t.close}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="flex-1 min-h-0 flex overflow-hidden">
         {sidebarsVisible && (
           <AssemblyTreeSidebar
             lang={lang}
@@ -552,6 +716,28 @@ export const SimulatorApp: React.FC = () => {
           }
         }}
       />
+      </div>
+
+      {/* TECHNICAL ACADEMY WORKSPACE */}
+      {activeSection === 'academy' && (
+        <TechnicalAcademyView
+          lang={lang}
+          t={t}
+          lessonIndex={academyLessonIndex}
+          completedIds={completedLessonIds}
+          isSpeaking={isSpeaking}
+          onSelectLesson={(idx) => {
+            audioController.playClick();
+            audioController.stopSpeaking();
+            setAcademyLessonIndex(idx);
+          }}
+          onToggleComplete={handleToggleLessonComplete}
+          onMarkComplete={handleMarkLessonComplete}
+          onInspectIn3D={handleInspectFromAcademy}
+          onSpeakText={(txt) => audioController.speak(txt, lang)}
+          onStopSpeaking={() => audioController.stopSpeaking()}
+        />
+      )}
     </div>
   );
 };

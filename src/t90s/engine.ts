@@ -284,13 +284,18 @@ export class T90SEngine {
     this.requestRender();
   };
 
+  public resizeAndRender(): void {
+    this.handleResize();
+  }
+
   private handleResize(): void {
     if (this.disposed) return;
-    const width = Math.max(1, this.container.clientWidth);
-    const height = Math.max(1, this.container.clientHeight);
-    this.camera.aspect = width / height;
+    const rawW = this.container.clientWidth;
+    const rawH = this.container.clientHeight;
+    if (rawW < 2 || rawH < 2) return;
+    this.camera.aspect = rawW / rawH;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(width, height);
+    this.renderer.setSize(rawW, rawH);
     this.requestRender();
   }
 
@@ -797,6 +802,7 @@ export class T90SEngine {
 
   public requestRender(): void {
     if (this.disposed) return;
+    if (this.container.clientWidth < 2 || this.container.clientHeight < 2) return;
     if (this.renderBusy) {
       this.renderDirty = true;
       return;

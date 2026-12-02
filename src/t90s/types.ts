@@ -116,3 +116,71 @@ export interface AudioSettings {
   volume: number;
   isSpeaking: boolean;
 }
+
+export type AppSection = 'simulator' | 'academy';
+
+export type AcademyVisualMode =
+  | 'powerpack-overview'
+  | 'v12-architecture'
+  | 'four-stroke'
+  | 'air-turbo'
+  | 'cooling-flow'
+  | 'lubrication-flow'
+  | 'exhaust-path'
+  | 'transmission-planetary'
+  | 'track-engagement'
+  | 'complete-power-flow';
+
+export interface AcademyExplanationBlock {
+  headingEn: string;
+  headingAr: string;
+  bodyEn: string;
+  bodyAr: string;
+  classification: AccuracyLevel;
+}
+
+export interface AcademyLinkedAssembly {
+  assemblyId: string;
+  modeledIn3D: boolean;
+  roleEn: string;
+  roleAr: string;
+  limitationEn?: string;
+  limitationAr?: string;
+}
+
+export interface AcademyTerm {
+  termEn: string;
+  termAr: string;
+  definitionEn: string;
+  definitionAr: string;
+}
+
+export interface AcademyQuizQuestion {
+  id: string;
+  questionEn: string;
+  questionAr: string;
+  optionsEn: string[];
+  optionsAr: string[];
+  correctIndex: number;
+  feedbackCorrectEn: string;
+  feedbackCorrectAr: string;
+  feedbackWrongEn: string;
+  feedbackWrongAr: string;
+}
+
+export interface AcademyLesson {
+  id: string;
+  number: string;
+  titleEn: string;
+  titleAr: string;
+  subtitleEn: string;
+  subtitleAr: string;
+  visualMode: AcademyVisualMode;
+  objectivesEn: string[];
+  objectivesAr: string[];
+  explanations: AcademyExplanationBlock[];
+  linkedAssemblies: AcademyLinkedAssembly[];
+  terminology: AcademyTerm[];
+  quiz: AcademyQuizQuestion[];
+}
+
