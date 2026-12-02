@@ -10,7 +10,9 @@ import {
   Settings,
 } from 'lucide-react';
 import { TechnicalAcademyView } from './academy/components/TechnicalAcademyView';
+import type { Inspect3DOptions } from './academy/components/TurretWeaponVisuals';
 import { ENGINE_POWERTRAIN_LESSONS } from './academy/lessonsData';
+import { TURRET_WEAPON_LESSONS } from './academy/turretLessonsData';
 import { audioController } from './audio';
 import { LEARNING_CHAPTERS } from './chapters';
 import { BottomTimeline } from './components/BottomTimeline';
@@ -21,7 +23,13 @@ import { ViewportOverlay } from './components/ViewportOverlay';
 import { T90SEngine } from './engine';
 import { I18N } from './i18n';
 import { METADATA_BY_ID } from './registryData';
-import type { AppSection, CalloutScreenPin, CameraPresetId, Language } from './types';
+import type {
+  AcademyCategoryId,
+  AppSection,
+  CalloutScreenPin,
+  CameraPresetId,
+  Language,
+} from './types';
 
 export const SimulatorApp: React.FC = () => {
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
@@ -29,9 +37,21 @@ export const SimulatorApp: React.FC = () => {
 
   // Section & Technical Academy Navigation
   const [activeSection, setActiveSection] = useState<AppSection>('simulator');
-  const [academyLessonIndex, setAcademyLessonIndex] = useState(0);
-  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(() => new Set());
-  const [academyReturnLessonIndex, setAcademyReturnLessonIndex] = useState<number | null>(null);
+  const [academyCategory, setAcademyCategory] =
+    useState<AcademyCategoryId>('engine-powertrain');
+  const [academyLessonIndices, setAcademyLessonIndices] = useState<
+    Record<AcademyCategoryId, number>
+  >({
+    'engine-powertrain': 0,
+    'turret-weapons': 0,
+  });
+  const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(
+    () => new Set()
+  );
+  const [academyReturnContext, setAcademyReturnContext] = useState<{
+    category: AcademyCategoryId;
+    lessonIndex: number;
+  } | null>(null);
 
   // Language & Layout
   const [lang, setLang] = useState<Language>('en');
@@ -354,13 +374,16 @@ export const SimulatorApp: React.FC = () => {
 
   const handleInspectFromAcademy = (
     assemblyId: string,
-    opts?: { isolate?: boolean; xrayHull?: boolean }
+    opts?: Inspect3DOptions
   ) => {
     audioController.playSelect();
     audioController.stopSpeaking();
     setTourPlaying(false);
     setIsGuidedTour(false);
-    setAcademyReturnLessonIndex(academyLessonIndex);
+    setAcademyReturnContext({
+      category: academyCategory,
+      lessonIndex: academyLessonIndices[academyCategory],
+    });
     setActiveSection('simulator');
 
     const eng = engineRef.current;
@@ -373,10 +396,18 @@ export const SimulatorApp: React.FC = () => {
         eng.setIsolated(null);
       }
 
-      if (opts?.xrayHull) {
-        setXrayExterior(true);
-        eng.setXrayExterior(true);
-      }
+      const nextXray = Boolean(opts?.xrayHull);
+      setXrayExterior(nextXray);
+      eng.setXrayExterior(nextXray);
+
+      const nextExplode = opts?.explode ?? 0;
+      setExplodePlaying(false);
+      setGlobalExplode(nextExplode);
+      eng.setGlobalExplode(nextExplode);
+
+      const nextCut = Boolean(opts?.cutaway);
+      setCutawayMode(nextCut);
+      eng.setCutaway(nextCut, cutawayOffset);
 
       setSelectedId(assemblyId);
       setSubsystemExplode(0);
@@ -557,46 +588,58 @@ export const SimulatorApp: React.FC = () => {
             : 'hidden'
         }
       >
-        {academyReturnLessonIndex !== null && (
-          <div className="shrink-0 bg-[#1A1B1E] text-white px-4 py-1.5 border-b border-[#D8D5CC] flex items-center justify-between gap-3 text-[11.5px]">
-            <div className="flex items-center gap-2 min-w-0">
-              <GraduationCap className="w-3.5 h-3.5 text-[#FF4D1C] shrink-0" />
-              <span className="font-semibold text-[#FF4D1C] shrink-0">
-                {t.academyContextBanner}:
-              </span>
-              <span className="truncate text-[#FAF9F6]">
-                {ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.number} ·{' '}
-                {lang === 'ar'
-                  ? ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.titleAr
-                  : ENGINE_POWERTRAIN_LESSONS[academyReturnLessonIndex]?.titleEn}
-              </span>
+        {academyReturnContext !== null && (() => {
+          const returnList =
+            academyReturnContext.category === 'turret-weapons'
+              ? TURRET_WEAPON_LESSONS
+              : ENGINE_POWERTRAIN_LESSONS;
+          const returnLesson = returnList[academyReturnContext.lessonIndex];
+          return (
+            <div className="shrink-0 bg-[#1A1B1E] text-white px-4 py-1.5 border-b border-[#D8D5CC] flex items-center justify-between gap-3 text-[11.5px]">
+              <div className="flex items-center gap-2 min-w-0">
+                <GraduationCap className="w-3.5 h-3.5 text-[#FF4D1C] shrink-0" />
+                <span className="font-semibold text-[#FF4D1C] shrink-0">
+                  {t.academyContextBanner}:
+                </span>
+                <span className="truncate text-[#FAF9F6]">
+                  {returnLesson?.number} ·{' '}
+                  {lang === 'ar'
+                    ? returnLesson?.titleAr
+                    : returnLesson?.titleEn}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAcademyCategory(academyReturnContext.category);
+                    setAcademyLessonIndices((prev) => ({
+                      ...prev,
+                      [academyReturnContext.category]:
+                        academyReturnContext.lessonIndex,
+                    }));
+                    handleSwitchSection('academy');
+                  }}
+                  className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#FF4D1C] hover:bg-[#0284C7] text-white transition-colors"
+                >
+                  {lang === 'ar' ? (
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  ) : (
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  )}
+                  <span>{t.academyBackToAcademy}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAcademyReturnContext(null)}
+                  className="px-2 py-1 text-[11px] text-[#B8B4A8] hover:text-white"
+                >
+                  {t.close}
+                </button>
+              </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  setAcademyLessonIndex(academyReturnLessonIndex);
-                  handleSwitchSection('academy');
-                }}
-                className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#FF4D1C] hover:bg-[#0284C7] text-white transition-colors"
-              >
-                {lang === 'ar' ? (
-                  <ArrowRight className="w-3.5 h-3.5" />
-                ) : (
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                )}
-                <span>{t.academyBackToAcademy}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAcademyReturnLessonIndex(null)}
-                className="px-2 py-1 text-[11px] text-[#B8B4A8] hover:text-white"
-              >
-                {t.close}
-              </button>
-            </div>
-          </div>
-        )}
+          );
+        })()}
 
         <div className="flex-1 min-h-0 flex overflow-hidden">
         {sidebarsVisible && (
@@ -723,13 +766,22 @@ export const SimulatorApp: React.FC = () => {
         <TechnicalAcademyView
           lang={lang}
           t={t}
-          lessonIndex={academyLessonIndex}
+          categoryId={academyCategory}
+          lessonIndex={academyLessonIndices[academyCategory]}
           completedIds={completedLessonIds}
           isSpeaking={isSpeaking}
+          onSelectCategory={(cat) => {
+            audioController.playClick();
+            audioController.stopSpeaking();
+            setAcademyCategory(cat);
+          }}
           onSelectLesson={(idx) => {
             audioController.playClick();
             audioController.stopSpeaking();
-            setAcademyLessonIndex(idx);
+            setAcademyLessonIndices((prev) => ({
+              ...prev,
+              [academyCategory]: idx,
+            }));
           }}
           onToggleComplete={handleToggleLessonComplete}
           onMarkComplete={handleMarkLessonComplete}

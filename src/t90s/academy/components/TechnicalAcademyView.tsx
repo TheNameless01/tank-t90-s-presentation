@@ -12,32 +12,35 @@ import {
   GraduationCap,
   Layers,
   ListChecks,
+  ScrollText,
   ShieldCheck,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { METADATA_BY_ID } from '../../registryData';
 import type { TranslationDictionary } from '../../i18n';
-import type { AccuracyLevel, Language } from '../../types';
+import type { AcademyCategoryId, AccuracyLevel, Language } from '../../types';
 import { ENGINE_POWERTRAIN_LESSONS } from '../lessonsData';
+import { TURRET_WEAPON_LESSONS } from '../turretLessonsData';
 import { CoolingSystemVisual, LubricationSystemVisual } from './CoolingLubricationVisuals';
 import { FourStrokeAnimation } from './FourStrokeAnimation';
 import { KnowledgeCheckCard } from './KnowledgeCheckCard';
 import { PowertrainFlowVisuals } from './PowertrainFlowVisuals';
+import { TurretOverviewVisuals } from './TurretOverviewVisuals';
+import { TurretWeaponVisuals, type Inspect3DOptions } from './TurretWeaponVisuals';
 
 interface Props {
   lang: Language;
   t: TranslationDictionary;
+  categoryId: AcademyCategoryId;
   lessonIndex: number;
   completedIds: Set<string>;
   isSpeaking: boolean;
+  onSelectCategory: (cat: AcademyCategoryId) => void;
   onSelectLesson: (index: number) => void;
   onToggleComplete: (lessonId: string) => void;
   onMarkComplete: (lessonId: string) => void;
-  onInspectIn3D: (
-    assemblyId: string,
-    opts?: { isolate?: boolean; xrayHull?: boolean }
-  ) => void;
+  onInspectIn3D: (assemblyId: string, opts?: Inspect3DOptions) => void;
   onSpeakText: (text: string) => void;
   onStopSpeaking: () => void;
 }
@@ -46,14 +49,18 @@ const ACCURACY_STYLES: Record<AccuracyLevel, string> = {
   documented: 'border-[#0284C7] text-[#0284C7] bg-[#E0F2FE]/60',
   illustrative: 'border-[#D97706] text-[#B45309] bg-[#FEF3C7]/70',
   approximate: 'border-[#7E8087] text-[#5C5E64] bg-[#ECEAE3]',
+  'variant-dependent': 'border-[#9333EA] text-[#7E22CE] bg-[#F3E8FF]/70',
+  'not-documented': 'border-[#B91C1C] text-[#991B1B] bg-[#FEE2E2]/60',
 };
 
 export const TechnicalAcademyView: React.FC<Props> = ({
   lang,
   t,
+  categoryId,
   lessonIndex,
   completedIds,
   isSpeaking,
+  onSelectCategory,
   onSelectLesson,
   onToggleComplete,
   onMarkComplete,
@@ -63,14 +70,30 @@ export const TechnicalAcademyView: React.FC<Props> = ({
 }) => {
   const isRtl = lang === 'ar';
   const mainScrollRef = useRef<HTMLDivElement | null>(null);
-  const lesson = ENGINE_POWERTRAIN_LESSONS[lessonIndex] ?? ENGINE_POWERTRAIN_LESSONS[0];
+  const lessons =
+    categoryId === 'turret-weapons'
+      ? TURRET_WEAPON_LESSONS
+      : ENGINE_POWERTRAIN_LESSONS;
+  const lesson = lessons[lessonIndex] ?? lessons[0];
   const isDone = completedIds.has(lesson.id);
-  const totalLessons = ENGINE_POWERTRAIN_LESSONS.length;
-  const progressPct = Math.round((completedIds.size / totalLessons) * 100);
+  const totalLessons = lessons.length;
+
+  const phase1DoneCount = ENGINE_POWERTRAIN_LESSONS.filter((l) =>
+    completedIds.has(l.id)
+  ).length;
+  const phase2DoneCount = TURRET_WEAPON_LESSONS.filter((l) =>
+    completedIds.has(l.id)
+  ).length;
+  const moduleDoneCount =
+    categoryId === 'turret-weapons' ? phase2DoneCount : phase1DoneCount;
+  const progressPct = Math.round((moduleDoneCount / totalLessons) * 100);
+  const totalAllLessons =
+    ENGINE_POWERTRAIN_LESSONS.length + TURRET_WEAPON_LESSONS.length;
+  const totalDoneCount = phase1DoneCount + phase2DoneCount;
 
   useEffect(() => {
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
-  }, [lessonIndex]);
+  }, [categoryId, lessonIndex]);
 
   const buildNarration = () => {
     const title = isRtl ? lesson.titleAr : lesson.titleEn;
@@ -85,26 +108,60 @@ export const TechnicalAcademyView: React.FC<Props> = ({
     <div className="flex-1 min-h-0 flex overflow-hidden bg-[#F4F3EF]">
       {/* LEFT LESSON CURRICULUM RAIL */}
       <aside
-        className="w-[272px] shrink-0 h-full flex flex-col bg-[#FAF9F6] border-e border-[#D8D5CC] overflow-hidden"
+        className="w-[288px] shrink-0 h-full flex flex-col bg-[#FAF9F6] border-e border-[#D8D5CC] overflow-hidden"
         aria-label={t.academyLessonsLabel}
       >
-        <div className="p-3.5 border-b border-[#D8D5CC] bg-[#F4F3EF]">
-          <div className="flex items-center gap-2 mb-1">
-            <GraduationCap className="w-4 h-4 text-[#FF4D1C] shrink-0" />
-            <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wide text-[#0284C7]">
-              {t.academyTitle}
+        <div className="p-3 border-b border-[#D8D5CC] bg-[#F4F3EF] space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+            <div className="flex items-center gap-1.5">
+              <GraduationCap className="w-4 h-4 text-[#FF4D1C] shrink-0" />
+              <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wide text-[#0284C7]">
+                {t.academyTitle}
+              </span>
+            </div>
+            <span className="font-mono-tech text-[10px] font-semibold text-[#1A1B1E] bg-[#ECEAE3] border border-[#D8D5CC] px-1.5 py-0.5 shrink-0" dir="ltr">
+              {t.academyOverallProgress}: {totalDoneCount}/{totalAllLessons}
             </span>
           </div>
-          <h2 className="text-[13px] font-semibold text-[#1A1B1E] mb-2">
-            {t.academyModuleTitle}
-          </h2>
 
-          {/* Progress Bar */}
+          {/* CATEGORY SWITCHER: PHASE 1 vs PHASE 2 */}
           <div className="space-y-1">
+            <button
+              type="button"
+              onClick={() => onSelectCategory('engine-powertrain')}
+              className={`w-full text-start px-2.5 py-1.5 border text-[11px] font-semibold flex items-center justify-between gap-2 transition-colors ${
+                categoryId === 'engine-powertrain'
+                  ? 'border-[#1A1B1E] bg-[#1A1B1E] text-white'
+                  : 'border-[#D8D5CC] bg-[#FAF9F6] text-[#1A1B1E] hover:border-[#1A1B1E]'
+              }`}
+            >
+              <span className="truncate">{t.academyPhase1Label}</span>
+              <span className="font-mono-tech text-[10px] opacity-80 shrink-0" dir="ltr">
+                {phase1DoneCount}/10
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectCategory('turret-weapons')}
+              className={`w-full text-start px-2.5 py-1.5 border text-[11px] font-semibold flex items-center justify-between gap-2 transition-colors ${
+                categoryId === 'turret-weapons'
+                  ? 'border-[#FF4D1C] bg-[#1A1B1E] text-white'
+                  : 'border-[#D8D5CC] bg-[#FAF9F6] text-[#1A1B1E] hover:border-[#1A1B1E]'
+              }`}
+            >
+              <span className="truncate">{t.academyPhase2Label}</span>
+              <span className="font-mono-tech text-[10px] opacity-80 shrink-0" dir="ltr">
+                {phase2DoneCount}/10
+              </span>
+            </button>
+          </div>
+
+          {/* Active Module Progress Bar */}
+          <div className="space-y-1 pt-0.5">
             <div className="flex items-center justify-between text-[11px] text-[#5C5E64]">
               <span>{t.academyProgressLabel}</span>
               <span className="font-mono-tech font-semibold text-[#1A1B1E]" dir="ltr">
-                {completedIds.size}/{totalLessons} ({progressPct}%)
+                {moduleDoneCount}/{totalLessons} ({progressPct}%)
               </span>
             </div>
             <div className="w-full h-1.5 bg-[#ECEAE3] border border-[#D8D5CC] overflow-hidden">
@@ -122,7 +179,7 @@ export const TechnicalAcademyView: React.FC<Props> = ({
 
         {/* Lesson List */}
         <nav className="flex-1 overflow-y-auto divide-y divide-[#ECEAE3]">
-          {ENGINE_POWERTRAIN_LESSONS.map((item, idx) => {
+          {lessons.map((item, idx) => {
             const active = idx === lessonIndex;
             const completed = completedIds.has(item.id);
             return (
@@ -186,7 +243,9 @@ export const TechnicalAcademyView: React.FC<Props> = ({
                   {lesson.number} / {String(totalLessons).padStart(2, '0')}
                 </span>
                 <span className="text-[11px] font-semibold text-[#0284C7]">
-                  {t.academyModuleBadge}
+                  {categoryId === 'turret-weapons'
+                    ? t.academyPhase2ModuleBadge
+                    : t.academyModuleBadge}
                 </span>
                 {isDone && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10.5px] font-semibold border border-[#15803D] bg-[#F0FDF4] text-[#15803D]">
@@ -246,6 +305,28 @@ export const TechnicalAcademyView: React.FC<Props> = ({
               <CoolingSystemVisual lang={lang} t={t} onInspect3D={onInspectIn3D} />
             ) : lesson.visualMode === 'lubrication-flow' ? (
               <LubricationSystemVisual lang={lang} t={t} onInspect3D={onInspectIn3D} />
+            ) : lesson.visualMode === 'turret-architecture' ||
+              lesson.visualMode === 'main-gun-cutaway' ||
+              lesson.visualMode === 'recoil-system' ||
+              lesson.visualMode === 'autoloader-carousel' ||
+              lesson.visualMode === 'ammunition-storage' ? (
+              <TurretWeaponVisuals
+                visualMode={lesson.visualMode}
+                lang={lang}
+                t={t}
+                onInspect3D={onInspectIn3D}
+              />
+            ) : lesson.visualMode === 'turret-drive-stab' ||
+              lesson.visualMode === 'fire-control-arch' ||
+              lesson.visualMode === 'observation-sights' ||
+              lesson.visualMode === 'turret-integration' ||
+              lesson.visualMode === 'turret-complete-overview' ? (
+              <TurretOverviewVisuals
+                visualMode={lesson.visualMode}
+                lang={lang}
+                t={t}
+                onInspect3D={onInspectIn3D}
+              />
             ) : (
               <PowertrainFlowVisuals
                 visualMode={lesson.visualMode}
@@ -344,6 +425,15 @@ export const TechnicalAcademyView: React.FC<Props> = ({
                         <span className="text-[10.5px] font-medium px-1.5 py-0.5 border border-[#0284C7]/40 text-[#0284C7] bg-[#E0F2FE]/50">
                           {link.modeledIn3D ? t.academyModeled3D : t.academySchematicOnly}
                         </span>
+                        {link.classification && (
+                          <span
+                            className={`text-[10px] font-semibold px-1.5 py-0.5 border ${
+                              ACCURACY_STYLES[link.classification]
+                            }`}
+                          >
+                            {t.accuracyLabels[link.classification]}
+                          </span>
+                        )}
                       </div>
                       <p className="text-[12px] text-[#5C5E64]">
                         {isRtl ? link.roleAr : link.roleEn}
@@ -412,6 +502,18 @@ export const TechnicalAcademyView: React.FC<Props> = ({
             </div>
           </section>
 
+          {/* LESSON SUMMARY (WHEN PRESENT) */}
+          {(lesson.summaryEn || lesson.summaryAr) && (
+            <section className="border border-[#D8D5CC] bg-[#F4F3EF] p-3.5 space-y-1">
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-[#0284C7]">
+                {t.academyLessonSummary}
+              </div>
+              <p className="text-[12.5px] leading-relaxed text-[#1A1B1E]">
+                {isRtl ? lesson.summaryAr : lesson.summaryEn}
+              </p>
+            </section>
+          )}
+
           {/* KNOWLEDGE CHECK QUIZ */}
           <KnowledgeCheckCard
             key={lesson.id}
@@ -421,6 +523,28 @@ export const TechnicalAcademyView: React.FC<Props> = ({
             t={t}
             onAllCorrect={onMarkComplete}
           />
+
+          {/* TECHNICAL REFERENCES & VERIFICATION SCOPE */}
+          {lesson.references && lesson.references.length > 0 && (
+            <section className="border border-[#D8D5CC] bg-[#FAF9F6]">
+              <div className="px-4 py-2 border-b border-[#D8D5CC] bg-[#F4F3EF] flex items-center gap-2 text-[11.5px] font-semibold text-[#1A1B1E]">
+                <ScrollText className="w-3.5 h-3.5 text-[#5C5E64]" />
+                <span>{t.academyReferences}</span>
+              </div>
+              <div className="divide-y divide-[#ECEAE3]">
+                {lesson.references.map((ref) => (
+                  <div key={ref.sourceEn} className="p-3 text-[11.5px] space-y-0.5">
+                    <div className="font-semibold text-[#1A1B1E]">
+                      {isRtl ? ref.sourceAr : ref.sourceEn}
+                    </div>
+                    <div className="text-[#5C5E64]">
+                      {isRtl ? ref.scopeAr : ref.scopeEn}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* PREVIOUS / NEXT LESSON FOOTER */}
           <footer className="flex items-center justify-between gap-3 pt-1 pb-4">

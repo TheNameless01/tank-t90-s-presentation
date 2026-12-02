@@ -109,6 +109,16 @@ export interface TranslationDictionary {
   academyRestart: string;
   academyNextStage: string;
   academyConceptualNotice: string;
+  academyPhase1Label: string;
+  academyPhase2Label: string;
+  academyPhase2ModuleTitle: string;
+  academyPhase2ModuleBadge: string;
+  academyOverallProgress: string;
+  academyLessonSummary: string;
+  academyReferences: string;
+  academyExplode3D: string;
+  academyCutaway3D: string;
+  academySafetyBoundaryNote: string;
 }
 
 export const I18N: Record<Language, TranslationDictionary> = {
@@ -137,9 +147,11 @@ export const I18N: Record<Language, TranslationDictionary> = {
     noRelationships: 'No external subsystem links mapped.',
     accuracyClassification: 'Accuracy Classification',
     accuracyLabels: {
-      documented: 'Documented',
-      illustrative: 'Illustrative',
-      approximate: 'Approximate',
+      documented: 'DOCUMENTED',
+      illustrative: 'ILLUSTRATIVE',
+      approximate: 'APPROXIMATE',
+      'variant-dependent': 'VARIANT-DEPENDENT',
+      'not-documented': 'NOT DOCUMENTED',
     },
     actions: 'Inspection Actions',
     focusCamera: 'Focus Camera',
@@ -235,6 +247,16 @@ export const I18N: Record<Language, TranslationDictionary> = {
     academyRestart: 'Restart',
     academyNextStage: 'Next Stage',
     academyConceptualNotice: 'Conceptual educational visualization — undocumented internal pressures, clearances, and timing parameters are omitted.',
+    academyPhase1Label: 'Phase 1 · Engine & Powertrain',
+    academyPhase2Label: 'Phase 2 · Turret & Weapon Systems',
+    academyPhase2ModuleTitle: 'Turret & Weapon Systems',
+    academyPhase2ModuleBadge: 'TECHNICAL ACADEMY → TURRET & WEAPON SYSTEMS',
+    academyOverallProgress: 'Academy Total',
+    academyLessonSummary: 'Lesson Summary',
+    academyReferences: 'Technical References & Verification Scope',
+    academyExplode3D: 'Open Exploded 3D',
+    academyCutaway3D: 'Open 3D Cutaway',
+    academySafetyBoundaryNote: 'Educational architectural overview only — operational procedures, ballistic calculations, and handling instructions are intentionally omitted.',
   },
   ar: {
     appTitle: 'محاكي التفكيك ثلاثي الأبعاد T-90S',
@@ -264,6 +286,8 @@ export const I18N: Record<Language, TranslationDictionary> = {
       documented: 'موثق',
       illustrative: 'توضيحي',
       approximate: 'تقريبي',
+      'variant-dependent': 'حسب التكوين',
+      'not-documented': 'غير موثق',
     },
     actions: 'إجراءات الفحص',
     focusCamera: 'تركيز الكاميرا',
@@ -359,5 +383,15 @@ export const I18N: Record<Language, TranslationDictionary> = {
     academyRestart: 'إعادة البدء',
     academyNextStage: 'المرحلة التالية',
     academyConceptualNotice: 'تمثيل تعليمي مفاهيمي — القيم الداخلية غير الموثقة مثل الضغوط والخلوصات وتوقيت الحقن غير مدرجة.',
+    academyPhase1Label: 'المرحلة 1 · المحرك ونقل الحركة',
+    academyPhase2Label: 'المرحلة 2 · البرج ومنظومات السلاح',
+    academyPhase2ModuleTitle: 'البرج ومنظومات السلاح',
+    academyPhase2ModuleBadge: 'الأكاديمية التقنية ← البرج ومنظومات السلاح',
+    academyOverallProgress: 'إجمالي الأكاديمية',
+    academyLessonSummary: 'ملخص الدرس',
+    academyReferences: 'المراجع الفنية ونطاق التوثيق',
+    academyExplode3D: 'فتح التفكيك ثلاثي الأبعاد',
+    academyCutaway3D: 'فتح القطع ثلاثي الأبعاد',
+    academySafetyBoundaryNote: 'عرض معماري تعليمي فقط — يتم استبعاد إجراءات التشغيل أو الحسابات الباليستية أو تعليمات التجهيز عمداً.',
   },
 };

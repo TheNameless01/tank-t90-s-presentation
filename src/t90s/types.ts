@@ -2,7 +2,12 @@ import type * as THREE from 'three';
 
 export type Language = 'en' | 'ar';
 
-export type AccuracyLevel = 'documented' | 'illustrative' | 'approximate';
+export type AccuracyLevel =
+  | 'documented'
+  | 'illustrative'
+  | 'approximate'
+  | 'variant-dependent'
+  | 'not-documented';
 
 export type CameraPresetId =
   | 'threeQuarter'
@@ -119,6 +124,8 @@ export interface AudioSettings {
 
 export type AppSection = 'simulator' | 'academy';
 
+export type AcademyCategoryId = 'engine-powertrain' | 'turret-weapons';
+
 export type AcademyVisualMode =
   | 'powerpack-overview'
   | 'v12-architecture'
@@ -129,7 +136,17 @@ export type AcademyVisualMode =
   | 'exhaust-path'
   | 'transmission-planetary'
   | 'track-engagement'
-  | 'complete-power-flow';
+  | 'complete-power-flow'
+  | 'turret-architecture'
+  | 'main-gun-cutaway'
+  | 'recoil-system'
+  | 'autoloader-carousel'
+  | 'ammunition-storage'
+  | 'turret-drive-stab'
+  | 'fire-control-arch'
+  | 'observation-sights'
+  | 'turret-integration'
+  | 'turret-complete-overview';
 
 export interface AcademyExplanationBlock {
   headingEn: string;
@@ -142,6 +159,7 @@ export interface AcademyExplanationBlock {
 export interface AcademyLinkedAssembly {
   assemblyId: string;
   modeledIn3D: boolean;
+  classification?: AccuracyLevel;
   roleEn: string;
   roleAr: string;
   limitationEn?: string;
@@ -168,6 +186,13 @@ export interface AcademyQuizQuestion {
   feedbackWrongAr: string;
 }
 
+export interface AcademyReference {
+  sourceEn: string;
+  sourceAr: string;
+  scopeEn: string;
+  scopeAr: string;
+}
+
 export interface AcademyLesson {
   id: string;
   number: string;
@@ -179,8 +204,12 @@ export interface AcademyLesson {
   objectivesEn: string[];
   objectivesAr: string[];
   explanations: AcademyExplanationBlock[];
+  summaryEn?: string;
+  summaryAr?: string;
   linkedAssemblies: AcademyLinkedAssembly[];
   terminology: AcademyTerm[];
   quiz: AcademyQuizQuestion[];
+  references?: AcademyReference[];
 }
+
 
