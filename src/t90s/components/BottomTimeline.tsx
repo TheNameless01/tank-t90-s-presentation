@@ -35,26 +35,26 @@ export const BottomTimeline: React.FC<Props> = ({
 
   return (
     <footer
-      className="h-[68px] shrink-0 bg-[#FAF9F6] border-t border-[#D8D5CC] px-4 flex items-center justify-between gap-4 select-none"
+      className="h-[68px] shrink-0 bg-[#FAF9F6] border-t border-[#D8D5CC] px-2.5 sm:px-4 flex items-center justify-between gap-2 sm:gap-4 select-none overflow-hidden"
       aria-label={t.learningTimeline}
     >
       {/* Left: Chapter Info + Mode Toggle */}
-      <div className="flex items-center gap-3 min-w-0 w-[300px]">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0 max-w-[175px] sm:max-w-[230px] lg:max-w-none lg:w-[290px] shrink-0">
         <button
           type="button"
           onClick={onToggleGuidedMode}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium border whitespace-nowrap shrink-0 transition-colors ${
+          className={`flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-[11px] font-medium border whitespace-nowrap shrink-0 transition-colors ${
             isGuidedTour
               ? 'bg-[#FF4D1C] text-white border-[#FF4D1C]'
               : 'bg-[#F4F3EF] text-[#1A1B1E] border-[#D8D5CC] hover:border-[#FF4D1C]'
           }`}
         >
           <Compass className="w-3.5 h-3.5" />
-          <span>{isGuidedTour ? t.guidedTour : t.resumeTour}</span>
+          <span className="hidden sm:inline">{isGuidedTour ? t.guidedTour : t.resumeTour}</span>
         </button>
 
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-[11px] text-[#7E8087]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[#7E8087]">
             <span className="font-mono-tech text-[#FF4D1C] font-semibold">
               {current.number} / 0{LEARNING_CHAPTERS.length}
             </span>
@@ -68,8 +68,8 @@ export const BottomTimeline: React.FC<Props> = ({
       </div>
 
       {/* Center: Scrubber & Chapter Step Ticks */}
-      <div className="flex-1 flex flex-col gap-1 max-w-[660px] min-w-[220px]">
-        <div className="flex items-center justify-between gap-1">
+      <div className="flex-1 flex flex-col gap-1 max-w-[660px] min-w-[140px]">
+        <div className="flex items-center justify-between gap-0.5 sm:gap-1">
           {LEARNING_CHAPTERS.map((ch, idx) => {
             const active = idx === chapterIndex;
             const visited = idx <= chapterIndex;
@@ -106,37 +106,39 @@ export const BottomTimeline: React.FC<Props> = ({
       </div>
 
       {/* Right: Previous / Play-Pause / Next */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           type="button"
           onClick={onPrev}
           disabled={chapterIndex <= 0}
-          className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] disabled:opacity-40 text-[#1A1B1E] whitespace-nowrap shrink-0"
+          className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] disabled:opacity-40 text-[#1A1B1E] whitespace-nowrap shrink-0"
         >
           {isRtl ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
-          <span>{t.previous}</span>
+          <span className="hidden lg:inline">{t.previous}</span>
         </button>
 
         <button
           type="button"
           onClick={onToggleTourPlay}
-          className={`flex items-center gap-1 px-3 py-1.5 text-[11px] font-medium border whitespace-nowrap shrink-0 ${
+          title={tourPlaying ? t.pauseTour : t.playTour}
+          className={`flex items-center gap-1 px-2 sm:px-3 py-1.5 text-[11px] font-medium border whitespace-nowrap shrink-0 ${
             tourPlaying
               ? 'bg-[#1A1B1E] text-white border-[#1A1B1E]'
               : 'bg-[#F4F3EF] text-[#1A1B1E] border-[#D8D5CC] hover:border-[#FF4D1C]'
           }`}
         >
           {tourPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{tourPlaying ? t.pauseTour : t.playTour}</span>
+          <span className="hidden md:inline">{tourPlaying ? t.pauseTour : t.playTour}</span>
         </button>
 
         <button
           type="button"
           onClick={onNext}
           disabled={chapterIndex >= LEARNING_CHAPTERS.length - 1}
-          className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] disabled:opacity-40 text-[#1A1B1E] whitespace-nowrap shrink-0"
+          title={t.next}
+          className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] disabled:opacity-40 text-[#1A1B1E] whitespace-nowrap shrink-0"
         >
-          <span>{t.next}</span>
+          <span className="hidden lg:inline">{t.next}</span>
           {isRtl ? <ChevronLeft className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
         </button>
       </div>

@@ -108,7 +108,7 @@ export const TechnicalAcademyView: React.FC<Props> = ({
     <div className="flex-1 min-h-0 flex overflow-hidden bg-[#F4F3EF]">
       {/* LEFT LESSON CURRICULUM RAIL */}
       <aside
-        className="w-[288px] shrink-0 h-full flex flex-col bg-[#FAF9F6] border-e border-[#D8D5CC] overflow-hidden"
+        className="w-[216px] md:w-[288px] shrink-0 h-full flex flex-col bg-[#FAF9F6] border-e border-[#D8D5CC] overflow-hidden"
         aria-label={t.academyLessonsLabel}
       >
         <div className="p-3 border-b border-[#D8D5CC] bg-[#F4F3EF] space-y-2.5">

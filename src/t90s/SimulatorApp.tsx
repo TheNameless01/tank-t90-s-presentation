@@ -55,7 +55,9 @@ export const SimulatorApp: React.FC = () => {
 
   // Language & Layout
   const [lang, setLang] = useState<Language>('en');
-  const [sidebarsVisible, setSidebarsVisible] = useState(true);
+  const [sidebarsVisible, setSidebarsVisible] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Scene & Inspection State
@@ -140,6 +142,14 @@ export const SimulatorApp: React.FC = () => {
     engineRef.current?.setLanguage(lang);
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Ensure WebGL canvas resizes whenever panel visibility changes
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      engineRef.current?.resizeAndRender();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [sidebarsVisible]);
 
   // Exploded view play/pause smooth oscillator
   useEffect(() => {
@@ -449,11 +459,11 @@ export const SimulatorApp: React.FC = () => {
       className="w-screen h-screen flex flex-col bg-[#F4F3EF] text-[#1A1B1E] overflow-hidden"
     >
       {/* TOP BAR */}
-      <header className="h-[48px] shrink-0 bg-[#FAF9F6] border-b border-[#D8D5CC] px-3.5 flex items-center justify-between gap-3 select-none z-20">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex items-center gap-2.5 min-w-0">
+      <header className="h-[48px] shrink-0 bg-[#FAF9F6] border-b border-[#D8D5CC] px-2.5 sm:px-3.5 flex items-center justify-between gap-2 sm:gap-3 select-none z-20">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <div className="w-2.5 h-2.5 bg-[#FF4D1C] shrink-0" aria-hidden="true" />
-            <h1 className="text-[13.5px] font-semibold tracking-tight text-[#1A1B1E] whitespace-nowrap shrink-0">
+            <h1 className="text-[13px] sm:text-[13.5px] font-semibold tracking-tight text-[#1A1B1E] truncate max-w-[125px] sm:max-w-[220px] lg:max-w-none">
               {t.appTitle}
             </h1>
           </div>
@@ -505,6 +515,8 @@ export const SimulatorApp: React.FC = () => {
                 audioController.playClick();
                 setSidebarsVisible((v) => !v);
               }}
+              aria-label={sidebarsVisible ? t.hudHideSidebars : t.hudShowSidebars}
+              title={sidebarsVisible ? t.hudHideSidebars : t.hudShowSidebars}
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium border border-[#D8D5CC] bg-[#F4F3EF] hover:border-[#1A1B1E] text-[#1A1B1E] whitespace-nowrap shrink-0"
             >
               {sidebarsVisible ? (
@@ -533,6 +545,8 @@ export const SimulatorApp: React.FC = () => {
               audioController.playClick();
               setSettingsOpen((o) => !o);
             }}
+            aria-label={t.settings}
+            title={t.settings}
             className={`flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium border whitespace-nowrap shrink-0 ${
               settingsOpen
                 ? 'bg-[#1A1B1E] text-white border-[#1A1B1E]'
@@ -641,17 +655,19 @@ export const SimulatorApp: React.FC = () => {
           );
         })()}
 
-        <div className="flex-1 min-h-0 flex overflow-hidden">
+        <div className="relative flex-1 min-h-0 flex overflow-hidden">
         {sidebarsVisible && (
-          <AssemblyTreeSidebar
-            lang={lang}
-            t={t}
-            selectedId={selectedId}
-            hoveredId={hoveredId}
-            isolatedId={isolatedId}
-            xrayIds={xrayIds}
-            onSelect={(id) => handleSelectAssembly(id)}
-          />
+          <div className="h-full shrink-0 max-lg:absolute max-lg:inset-y-0 max-lg:start-0 max-lg:z-30 max-lg:shadow-lg">
+            <AssemblyTreeSidebar
+              lang={lang}
+              t={t}
+              selectedId={selectedId}
+              hoveredId={hoveredId}
+              isolatedId={isolatedId}
+              xrayIds={xrayIds}
+              onSelect={(id) => handleSelectAssembly(id)}
+            />
+          </div>
         )}
 
         {/* CENTER 3D VIEWPORT */}
@@ -694,28 +710,30 @@ export const SimulatorApp: React.FC = () => {
         </main>
 
         {sidebarsVisible && (
-          <InspectorSidebar
-            lang={lang}
-            t={t}
-            selectedId={selectedId}
-            isolatedId={isolatedId}
-            xrayIds={xrayIds}
-            relationshipMode={relationshipMode}
-            activeChapter={activeChapter}
-            isGuidedTour={isGuidedTour}
-            isSpeaking={isSpeaking}
-            onSelect={(id) => handleSelectAssembly(id)}
-            onFocusCamera={(id) => {
-              audioController.playClick();
-              engineRef.current?.focusAssembly(id);
-            }}
-            onToggleIsolate={handleToggleIsolate}
-            onToggleXray={handleToggleXrayAssembly}
-            onToggleRelationshipMode={handleToggleRelationshipMode}
-            onReturnComplete={handleReturnComplete}
-            onSpeakSelection={(txt) => audioController.speak(txt, lang)}
-            onStopSpeaking={() => audioController.stopSpeaking()}
-          />
+          <div className="h-full shrink-0 max-lg:absolute max-lg:inset-y-0 max-lg:end-0 max-lg:z-30 max-lg:shadow-lg">
+            <InspectorSidebar
+              lang={lang}
+              t={t}
+              selectedId={selectedId}
+              isolatedId={isolatedId}
+              xrayIds={xrayIds}
+              relationshipMode={relationshipMode}
+              activeChapter={activeChapter}
+              isGuidedTour={isGuidedTour}
+              isSpeaking={isSpeaking}
+              onSelect={(id) => handleSelectAssembly(id)}
+              onFocusCamera={(id) => {
+                audioController.playClick();
+                engineRef.current?.focusAssembly(id);
+              }}
+              onToggleIsolate={handleToggleIsolate}
+              onToggleXray={handleToggleXrayAssembly}
+              onToggleRelationshipMode={handleToggleRelationshipMode}
+              onReturnComplete={handleReturnComplete}
+              onSpeakSelection={(txt) => audioController.speak(txt, lang)}
+              onStopSpeaking={() => audioController.stopSpeaking()}
+            />
+          </div>
         )}
       </div>
 
