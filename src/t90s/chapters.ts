@@ -7,13 +7,13 @@ export const LEARNING_CHAPTERS: LearningChapter[] = [
     titleEn: 'Exterior Overview',
     titleAr: 'النظرة العامة الخارجية',
     introEn:
-      'Examine the complete T-90S export configuration silhouette: low-slung welded hull, sloped front glacis, low-profile welded turret, and 125 mm 2A46M-5 main gun.',
+      'Examine the complete T-90S export configuration silhouette: low-slung welded hull, sloped front glacis, low-profile welded turret, and 125 mm 2A46M series smoothbore main gun.',
     introAr:
-      'استعرض المظهر الكامل لنسخة التصدير T-90S: بدن منخفض، صفيحة مقدمة شديدة الميل، برج ملحوم منخفض الارتفاع، ومدفع رئيسي عيار 125 ملم 2A46M-5.',
+      'استعرض المظهر الكامل لنسخة التصدير T-90S: بدن منخفض، صفيحة مقدمة شديدة الميل، برج ملحوم منخفض الارتفاع، ومدفع رئيسي أملس السبطانة عيار 125 ملم من سلسلة 2A46M.',
     keyTakeawayEn:
-      'The T-90S prioritizes a compact frontal silhouette (~2.23 m turret roof height) and a 46.5-tonne combat weight envelope.',
+      'The welded-turret T-90S prioritizes a compact frontal silhouette (~2.23 m turret roof height) within an approx. 46.5-tonne combat weight envelope.',
     keyTakeawayAr:
-      'تركز T-90S على انخفاض البصمة الأمامية (ارتفاع سقف البرج ~2.23 م) ضمن وزن قتالي يبلغ نحو 46.5 طن.',
+      'تركز نسخة التصدير T-90S ذات البرج الملحوم على انخفاض البصمة الأمامية (ارتفاع سقف البرج ~2.23 م) ضمن وزن قتالي يقارب 46.5 طن.',
     focusAssemblyIds: ['hull', 'turret', 'main-gun'],
     primaryAssemblyId: 'turret',
     cameraPreset: 'threeQuarter',
@@ -153,7 +153,17 @@ export const LEARNING_CHAPTERS: LearningChapter[] = [
       'Transverse torsion bars span the lower hull floor while hydraulic shock absorbers at stations 1, 2, and 6 damp vertical suspension motion.',
     keyTakeawayAr:
       'تمتد قضبان الالتواء عرضياً عبر أرضية البدن مع وجود مخمدات صدمات هيدروليكية في المحطات 1 و 2 و 6 لتخفيف الاهتزازات.',
-    focusAssemblyIds: ['running-gear-left', 'running-gear-right', 'road-wheels', 'track-assemblies', 'torsion-bars'],
+    focusAssemblyIds: [
+      'running-gear-left',
+      'road-wheels',
+      'suspension-left',
+      'track-assemblies',
+      'running-gear-right',
+      'road-wheels-right',
+      'suspension-right',
+      'track-assemblies-right',
+      'torsion-bars',
+    ],
     primaryAssemblyId: 'running-gear-left',
     cameraPos: [4.6, 1.25, 0.8],
     cameraTarget: [0.8, 0.52, 0.2],

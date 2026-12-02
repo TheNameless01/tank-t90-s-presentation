@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, ChevronLeft, Layers, Search, X } from 'lucide-react';
-import { METADATA_BY_ID, SUBSYSTEM_CATEGORIES } from '../registryData';
+import { ASSEMBLY_METADATA, METADATA_BY_ID, SUBSYSTEM_CATEGORIES } from '../registryData';
 import type { Language } from '../types';
 import type { TranslationDictionary } from '../i18n';
 
@@ -47,7 +47,9 @@ export const AssemblyTreeSidebar: React.FC<Props> = ({
             {t.assemblyTree}
           </h2>
         </div>
-        <span className="font-mono-tech text-[11px] text-[#7E8087] shrink-0">30</span>
+        <span className="font-mono-tech text-[11px] text-[#7E8087] shrink-0">
+          {ASSEMBLY_METADATA.length}
+        </span>
       </div>
 
       <div className="px-3 py-2 border-b border-[#D8D5CC] bg-[#F4F3EF]">

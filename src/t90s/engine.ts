@@ -664,6 +664,9 @@ export class T90SEngine {
     const targets = new Set<string>();
     if (selMeta.parentId) targets.add(selMeta.parentId);
     for (const r of selMeta.relations) targets.add(r.targetId);
+    for (const rec of this.records.values()) {
+      if (rec.parentId === this.selectedId) targets.add(rec.id);
+    }
 
     if (!this.getAssemblyWorldCenter(this.selectedId, _v1)) return;
 
@@ -713,6 +716,11 @@ export class T90SEngine {
       if (selMeta) {
         if (selMeta.parentId) showIds.add(selMeta.parentId);
         for (const r of selMeta.relations) showIds.add(r.targetId);
+        if (this.relationshipMode) {
+          for (const rec of this.records.values()) {
+            if (rec.parentId === this.selectedId) showIds.add(rec.id);
+          }
+        }
       }
     } else {
       // Top-level iconic anchors when nothing is selected

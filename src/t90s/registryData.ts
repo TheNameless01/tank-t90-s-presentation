@@ -63,9 +63,13 @@ export const SUBSYSTEM_CATEGORIES: SubsystemCategory[] = [
     nameAr: '06. مجموعة الحركة والتعليق',
     assemblyIds: [
       'running-gear-left',
-      'running-gear-right',
       'road-wheels',
+      'suspension-left',
       'track-assemblies',
+      'running-gear-right',
+      'road-wheels-right',
+      'suspension-right',
+      'track-assemblies-right',
       'torsion-bars',
     ],
   },
@@ -93,9 +97,9 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteEn: 'Overall hull layout and external proportions are documented; internal plate alloys and layer schedules are not documented.',
     accuracyNoteAr: 'التصميم العام للبدن وأبعاده الخارجية موثقة؛ أما السبائك الداخلية وتفاصيل الطبقات فغير موثقة.',
     specs: [
-      { labelEn: 'Hull Length', labelAr: 'طول البدن', valueEn: '6.86 m', valueAr: '6.86 م', isDocumented: true },
-      { labelEn: 'Combat Weight (Total Vehicle)', labelAr: 'الوزن القتالي الإجمالي', valueEn: '46.5 tonnes', valueAr: '46.5 طن', isDocumented: true },
-      { labelEn: 'Ground Clearance', labelAr: 'الخلوص الأرضي', valueEn: '0.47 m', valueAr: '0.47 م', isDocumented: true },
+      { labelEn: 'Hull Length', labelAr: 'طول البدن', valueEn: 'approx. 6.86 m', valueAr: 'نحو 6.86 م', isDocumented: true },
+      { labelEn: 'Combat Weight (Total Vehicle)', labelAr: 'الوزن القتالي الإجمالي', valueEn: 'approx. 46.5 tonnes (fitment dependent)', valueAr: 'نحو 46.5 طن (حسب التجهيز)', isDocumented: true },
+      { labelEn: 'Ground Clearance', labelAr: 'الخلوص الأرضي', valueEn: 'approx. 0.47 m', valueAr: 'نحو 0.47 م', isDocumented: true },
       { labelEn: 'Internal Alloy Composition', labelAr: 'تركيب السبائك الداخلية', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
@@ -186,8 +190,8 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteEn: 'External segmented skirt silhouette is documented for T-90S; exact elastomer compound is not documented.',
     accuracyNoteAr: 'التصميم الخارجي المجزأ للتنانير الجانبية موثق؛ أما التركيب المطاطي الدقيق فغير موثق.',
     specs: [
-      { labelEn: 'Width Across Skirts', labelAr: 'العرض مع التنانير', valueEn: '3.78 m', valueAr: '3.78 م', isDocumented: true },
-      { labelEn: 'Forward Panels', labelAr: 'الألواح الأمامية', valueEn: '3 armored ERA-equipped panels/side', valueAr: '3 ألواح أمامية مزودة بـ ERA لكل جانب', isDocumented: true },
+      { labelEn: 'Width Across Skirts', labelAr: 'العرض مع التنانير', valueEn: 'approx. 3.78 m', valueAr: 'نحو 3.78 م', isDocumented: true },
+      { labelEn: 'Forward Panels', labelAr: 'الألواح الأمامية', valueEn: '3 ERA-equipped armored panels/side (typical)', valueAr: '3 ألواح أمامية مزودة بـ ERA لكل جانب (قياسي)', isDocumented: true },
       { labelEn: 'Elastomer Spec', labelAr: 'مواصفة المطاط', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
@@ -269,19 +273,19 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     nameEn: 'Welded Turret Assembly',
     nameAr: 'مجموعة البرج الملحوم',
     overviewEn:
-      'Complete rotating turret assembly of the T-90S export configuration, distinguished by its angular welded steel structure rather than earlier cast turrets.',
+      'Complete rotating turret assembly representing the welded-turret T-90S export production configuration (later batches switched from the earliest cast turrets to an angular welded structure).',
     overviewAr:
-      'مجموعة البرج الدوار الكاملة لنسخة التصدير T-90S، وتتميز بهيكلها الفولاذي الملحوم ذي الزوايا الحادة بدلاً من الأبراج المصبوبة الأقدم.',
+      'مجموعة البرج الدوار الكاملة الممثلة لنسخة التصدير T-90S ذات البرج الملحوم (اعتمدت الدفعات اللاحقة هيكلاً فولاذياً ملحوم الزوايا بدلاً من الأبراج المصبوبة الأقدم).',
     functionEn:
       'Houses the main 125 mm gun mount, commander and gunner optical stations, external ERA wedges, and smoke countermeasures on a 360° ball-bearing race.',
     functionAr:
       'يحتضن المدفع الرئيسي عيار 125 ملم، ومحطتي القائد والرامي البصريتين، ووحدات الحماية التفاعلية، وقواذف الدخان على مسار دوران 360 درجة.',
     accuracy: 'documented',
-    accuracyNoteEn: 'Welded T-90S turret exterior silhouette and equipment placement are documented; internal cavity armor layering is not documented.',
-    accuracyNoteAr: 'الشكل الخارجي للبرج الملحوم وتوزيع المعدات موثقان؛ أما طبقات التدريع الداخلية فغير موثقة.',
+    accuracyNoteEn: 'Welded T-90S turret exterior silhouette and equipment placement are documented for welded-turret export builds; internal cavity armor layering is not documented.',
+    accuracyNoteAr: 'الشكل الخارجي للبرج الملحوم وتوزيع المعدات موثقان لنسخ التصدير ذات البرج الملحوم؛ أما طبقات التدريع الداخلية فغير موثقة.',
     specs: [
-      { labelEn: 'Turret Construction', labelAr: 'تصنيع البرج', valueEn: 'Welded rolled steel with composite cavities', valueAr: 'فولاذ مدلفن ملحوم مع تجاويف مركبة', isDocumented: true },
-      { labelEn: 'Vehicle Height (Turret Roof)', labelAr: 'ارتفاع المركبة (سقف البرج)', valueEn: '2.23 m', valueAr: '2.23 م', isDocumented: true },
+      { labelEn: 'Turret Construction', labelAr: 'تصنيع البرج', valueEn: 'Welded rolled steel with composite cavities (welded-turret T-90S)', valueAr: 'فولاذ مدلفن ملحوم مع تجاويف مركبة (نسخة البرج الملحوم)', isDocumented: true },
+      { labelEn: 'Vehicle Height (Turret Roof)', labelAr: 'ارتفاع المركبة (سقف البرج)', valueEn: 'approx. 2.23 m', valueAr: 'نحو 2.23 م', isDocumented: true },
       { labelEn: 'Traverse Range', labelAr: 'نطاق الدوران', valueEn: '360° continuous', valueAr: '360 درجة مستمر', isDocumented: true },
       { labelEn: 'Internal Cavity Spec', labelAr: 'مواصفة التجويف الداخلي', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
@@ -327,24 +331,24 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     id: 'main-gun',
     parentId: 'turret',
     categoryId: 'cat-turret',
-    nameEn: '125 mm 2A46M-5 Main Gun Assembly',
-    nameAr: 'مدفع 125 ملم أملس السبطانة 2A46M-5',
+    nameEn: '125 mm 2A46M Series Main Gun Assembly',
+    nameAr: 'مدفع 125 ملم أملس السبطانة (سلسلة 2A46M)',
     overviewEn:
-      'External barrel assembly of the 125 mm smoothbore main gun featuring armored mantlet, multi-section thermal shroud, central bore evacuator, and muzzle reference mast.',
+      'External barrel assembly of the 125 mm smoothbore main gun (baseline 2A46M on standard T-90S, or 2A46M-5 on later upgraded batches) featuring armored mantlet, multi-section thermal shroud, central bore evacuator, and muzzle reference mast.',
     overviewAr:
-      'مجموعة السبطانة الخارجية للمدفع أملس السبطانة عيار 125 ملم، وتشمل الدرع الواقي، والغلاف الحراري المجزأ، ومفرغ الغازات الوسطي، ومرجع الفوهة.',
+      'مجموعة السبطانة الخارجية للمدفع أملس السبطانة عيار 125 ملم (طراز 2A46M القياسي في T-90S أو 2A46M-5 في الدفعات المحدثة اللاحقة)، وتشمل الدرع الواقي، والغلاف الحراري المجزأ، ومفرغ الغازات الوسطي، ومرجع الفوهة.',
     functionEn:
       'Thermal shroud minimizes barrel droop from uneven solar/wind heating; the central bore evacuator clears residual propellant gases after cycling.',
     functionAr:
       'يقلل الغلاف الحراري من انحناء السبطانة نتيجة التمدد الحراري غير المتساوي، بينما يطرد مفرغ الغازات الوسطي نواتج الاحتراق المتبقية.',
     accuracy: 'documented',
-    accuracyNoteEn: 'External barrel sections, bore evacuator position, and muzzle reference sensor match documented 2A46M-5 layout. No firing behavior is modeled.',
-    accuracyNoteAr: 'أقسام السبطانة ومفرغ الغازات ومستشعر الفوهة تطابق التصميم الموثق للمدفع 2A46M-5. لا يتم نمذجة أي إطلاق.',
+    accuracyNoteEn: 'External barrel sections, bore evacuator position, and muzzle reference sensor match documented 2A46M series layout. No firing behavior is modeled.',
+    accuracyNoteAr: 'أقسام السبطانة ومفرغ الغازات ومستشعر الفوهة تطابق التصميم الموثق لسلسلة 2A46M. لا يتم نمذجة أي إطلاق.',
     specs: [
-      { labelEn: 'Caliber / Model', labelAr: 'العيار والطراز', valueEn: '125 mm 2A46M-5 smoothbore', valueAr: '125 ملم 2A46M-5 أملس السبطانة', isDocumented: true },
-      { labelEn: 'Overall Vehicle Length (Gun Fwd)', labelAr: 'الطول الكلي مع المدفع للأمام', valueEn: '9.53 m', valueAr: '9.53 م', isDocumented: true },
-      { labelEn: 'Thermal Sleeve', labelAr: 'الغلاف الحراري', valueEn: '4-section insulated shroud', valueAr: 'غلاف عازل من 4 مقاطع', isDocumented: true },
-      { labelEn: 'Rifling / Metallurgy Detail', labelAr: 'تفاصيل السبائك المعدنية', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
+      { labelEn: 'Caliber / Model', labelAr: 'العيار والطراز', valueEn: '125 mm 2A46M (2A46M-5 on later upgrades)', valueAr: '125 ملم 2A46M (أو 2A46M-5 بالترقيات اللاحقة)', isDocumented: true },
+      { labelEn: 'Overall Vehicle Length (Gun Fwd)', labelAr: 'الطول الكلي مع المدفع للأمام', valueEn: 'approx. 9.53 m', valueAr: 'نحو 9.53 م', isDocumented: true },
+      { labelEn: 'Thermal Sleeve', labelAr: 'الغلاف الحراري', valueEn: 'Multi-section insulated shroud (4 segments)', valueAr: 'غلاف عازل مجزأ (4 مقاطع)', isDocumented: true },
+      { labelEn: 'Barrel Alloy / Metallurgy', labelAr: 'تفاصيل السبائك المعدنية', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
       { targetId: 'gun-breech', relationEn: 'Connects externally to trunnion cradle & breech', relationAr: 'يتصل ميكانيكياً بمؤخرة المدفع والمرتكز' },
@@ -400,7 +404,7 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteEn: 'Cupola placement and 12.7 mm mount silhouette reflect documented T-90S configuration.',
     accuracyNoteAr: 'موضع القبة ومنصة الرشاش 12.7 ملم يعكسان التكوين الموثق لـ T-90S.',
     specs: [
-      { labelEn: 'Secondary Roof Armament', labelAr: 'تسليح السقف الثانوي', valueEn: '12.7 mm NSVT / Kord HMG', valueAr: 'رشاش ثقيل 12.7 ملم NSVT / Kord', isDocumented: true },
+      { labelEn: 'Secondary Roof Armament', labelAr: 'تسليح السقف الثانوي', valueEn: '12.7 mm NSVT / Kord HMG (batch dependent)', valueAr: 'رشاش ثقيل 12.7 ملم NSVT / Kord (حسب الدفعة)', isDocumented: true },
       { labelEn: 'Traverse', labelAr: 'الدوران', valueEn: 'Independent cupola ring', valueAr: 'حلقة قبة مستقلة الدوران', isDocumented: true },
     ],
     relations: [
@@ -428,9 +432,9 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteEn: 'External optical housings reflect documented T-90S export configuration; internal optical/laser electronics are not documented.',
     accuracyNoteAr: 'الأغلفة البصرية الخارجية تعكس تكوين T-90S التصديري الموثق؛ الإلكترونيات الداخلية غير موثقة.',
     specs: [
-      { labelEn: 'Gunner Thermal Sight', labelAr: 'منظار الرامي الحراري', valueEn: 'ESSA thermal imaging sight', valueAr: 'منظار التصوير الحراري ESSA', isDocumented: true },
+      { labelEn: 'Gunner Thermal Sight', labelAr: 'منظار الرامي الحراري', valueEn: 'ESSA thermal sight (Catherine-FC/XP on export)', valueAr: 'منظار ESSA الحراري (Catherine-FC/XP للتصدير)', isDocumented: true },
       { labelEn: 'Primary Day Sight', labelAr: 'المنظار النهاري الرئيسي', valueEn: '1G46 stabilized sight', valueAr: 'منظار 1G46 المستقر', isDocumented: true },
-      { labelEn: 'Electro-Optical Variant Note', labelAr: 'ملاحظة المنظومة الكهروبصرية', valueEn: 'TShU-1-7 pods on baseline T-90S', valueAr: 'حاضنات TShU-1-7 في النسخة القياسية', isDocumented: true },
+      { labelEn: 'Electro-Optical Variant Note', labelAr: 'ملاحظة المنظومة الكهروبصرية', valueEn: 'TShU-1-7 pods on baseline T-90S (customer dependent)', valueAr: 'حاضنات TShU-1-7 بالنسخة القياسية (حسب العميل)', isDocumented: true },
       { labelEn: 'Sensor Wavelength / Electronics', labelAr: 'المواصفات الإلكترونية الدقيقة', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
@@ -518,7 +522,7 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteAr: 'الموضع المركزي وتوزيع المناظير الثلاثة موثق؛ تفاصيل العدادات الداخلية توضيحية.',
     specs: [
       { labelEn: 'Position', labelAr: 'الموقع', valueEn: 'Centerline forward hull', valueAr: 'منتصف مقدمة البدن', isDocumented: true },
-      { labelEn: 'Day Periscopes', labelAr: 'مناظير القيادة النهارية', valueEn: '3 × TNPO-168 wide-angle blocks', valueAr: '3 × مناظير TNPO-168', isDocumented: true },
+      { labelEn: 'Day Periscopes', labelAr: 'مناظير القيادة النهارية', valueEn: '3 × TNPO-168 blocks (center swaps for TVN-5)', valueAr: '3 × مناظير TNPO-168 (الوسطى قابلة للاستبدال بـ TVN-5)', isDocumented: true },
     ],
     relations: [
       { targetId: 'hull-glacis', relationEn: 'Protected by sloped front glacis', relationAr: 'محمية بصفيحة المقدمة المائلة' },
@@ -634,11 +638,11 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteAr: 'تخطيط الصينية الأفقية لـ 22 طلقة ومبدأ الرفع العمودي موثقان؛ التمثيل مبسط للأغراض التعليمية.',
     specs: [
       { labelEn: 'Carousel Capacity', labelAr: 'سعة الصينية الدوارة', valueEn: '22 ready two-piece rounds', valueAr: '22 طلقة جاهزة (قطعتان)', isDocumented: true },
-      { labelEn: 'Total Vehicle Stowage', labelAr: 'السعة الإجمالية بالمركبة', valueEn: '42–43 rounds (variant dependent)', valueAr: '42–43 طلقة (حسب التجهيز)', isDocumented: true },
+      { labelEn: 'Total Vehicle Stowage', labelAr: 'السعة الإجمالية بالمركبة', valueEn: 'approx. 42–43 rounds (variant dependent)', valueAr: 'نحو 42–43 طلقة (حسب التجهيز)', isDocumented: true },
       { labelEn: 'Motor Torque / Gear Ratios', labelAr: 'نسب التروس وعزم المحرك', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
-      { targetId: 'gun-breech', relationEn: 'Feeds two-piece rounds into 2A46M-5 breech', relationAr: 'يغذي مؤخرة المدفع بالذخيرة المجزأة' },
+      { targetId: 'gun-breech', relationEn: 'Feeds two-piece rounds into 2A46M series breech', relationAr: 'يغذي مؤخرة المدفع بالذخيرة المجزأة' },
       { targetId: 'internal-crew', relationEn: 'Occupies floor beneath gunner & commander seats', relationAr: 'يشغل الأرضية أسفل مقعدي الرامي والقائد' },
       { targetId: 'hull', relationEn: 'Anchored to lower hull floor ring', relationAr: 'مثبت في حلقة أرضية البدن السفلي' },
     ],
@@ -704,8 +708,8 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     id: 'gun-breech',
     parentId: 'autoloader',
     categoryId: 'cat-autoloader',
-    nameEn: '2A46M-5 Breech & Recoil Cradle',
-    nameAr: 'مؤخرة المدفع ومجموعة الارتداد 2A46M-5',
+    nameEn: '2A46M Series Breech & Recoil Cradle',
+    nameAr: 'مؤخرة المدفع ومجموعة الارتداد (سلسلة 2A46M)',
     overviewEn:
       'Internal breech block, hydraulic recoil cylinders, and elevation trunnion cradle linking the external 125 mm barrel inside the turret.',
     overviewAr:
@@ -750,8 +754,8 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     accuracyNoteEn: '1,000 hp output and transverse V-12 layout are documented; internal cylinder geometry and turbo ducting are simplified representations.',
     accuracyNoteAr: 'قدرة 1,000 حصان والتركيب العرضي V-12 موثقان؛ الهندسة الداخلية للأسطوانات والشاحن تمثيل مبسط.',
     specs: [
-      { labelEn: 'Engine Model', labelAr: 'طراز المحرك', valueEn: 'V-92S2 V-12 Turbo Diesel', valueAr: 'محرك ديزل توربيني V-92S2 (12 أسطوانة)', isDocumented: true },
-      { labelEn: 'Rated Output', labelAr: 'القدرة القصوى', valueEn: '1,000 hp (736 kW) @ 2,000 rpm', valueAr: '1,000 حصان (736 كيلوواط) عند 2,000 د/د', isDocumented: true },
+      { labelEn: 'Engine Model', labelAr: 'طراز المحرك', valueEn: 'V-92S2 V-12 Turbo Diesel (standard T-90S)', valueAr: 'محرك ديزل توربيني V-92S2 (القياسي في T-90S)', isDocumented: true },
+      { labelEn: 'Rated Output', labelAr: 'القدرة القصوى', valueEn: 'approx. 1,000 hp (736 kW) @ 2,000 rpm', valueAr: 'نحو 1,000 حصان (736 كيلوواط) عند 2,000 د/د', isDocumented: true },
       { labelEn: 'Mounting', labelAr: 'وضعية التركيب', valueEn: 'Transverse rear powerpack', valueAr: 'تركيب عرضي في المؤخرة', isDocumented: true },
       { labelEn: 'Internal Crankcase Spec', labelAr: 'مواصفات علبة المرفق الدقيقة', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
@@ -832,28 +836,117 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     nameEn: 'Left Running Gear Assembly',
     nameAr: 'مجموعة الحركة والتعليق اليسرى',
     overviewEn:
-      'Complete port-side mobility assembly comprising 6 dual rubber-tired road wheels, front idler, rear drive sprocket, 3 support rollers, suspension arms, and articulated track loop.',
+      'Complete port-side mobility assembly comprising 6 dual rubber-tired road wheels, front idler, rear drive sprocket, 3 support rollers, suspension arms with hydraulic dampers, and articulated track loop.',
     overviewAr:
-      'مجموعة الحركة الكاملة على الجانب الأيسر، وتضم 6 عجلات سير مزدوجة بإطارات مطاطية، وعجلة توجيه أمامية، وعجلة دفع خلفية، و3 بكرات إرجاع، وجنزيراً مفصلياً متصلاً.',
+      'مجموعة الحركة الكاملة على الجانب الأيسر، وتضم 6 عجلات سير مزدوجة بإطارات مطاطية، وعجلة توجيه أمامية، وعجلة دفع خلفية، و3 بكرات دعم، وأذرع تعليق بمخمدات هيدروليكية، وجنزيراً مفصلياً متصلاً.',
     functionEn:
-      'Distributes the 46.5-tonne vehicle mass over the ground contact patch and converts planetary transmission torque into tractive motion.',
+      'Distributes the approx. 46.5-tonne vehicle mass over the ground contact patch and converts planetary transmission torque into tractive motion.',
     functionAr:
-      'توزع كتلة المركبة البالغة 46.5 طن على مساحة التماس الأرضية وتحوّل عزم ناقل الحركة إلى حركة دفع عبر الجنزير.',
+      'توزع كتلة المركبة البالغة نحو 46.5 طن على مساحة التماس الأرضية وتحوّل عزم ناقل الحركة إلى حركة دفع عبر الجنزير.',
     accuracy: 'documented',
     accuracyNoteEn: '6-wheel layout, rear sprocket drive, and 3 return rollers reflect documented T-90S running gear.',
     accuracyNoteAr: 'تخطيط العجلات الست والدفع الخلفي وبكرات الإرجاع الثلاث موثق تماماً في T-90S.',
     specs: [
       { labelEn: 'Road Wheels (Left Side)', labelAr: 'عجلات السير (الجانب الأيسر)', valueEn: '6 dual rubber-tired wheels', valueAr: '6 عجلات مزدوجة بإطارات مطاطية', isDocumented: true },
       { labelEn: 'Support Rollers', labelAr: 'بكرات دعم الجنزير', valueEn: '3 upper return rollers', valueAr: '3 بكرات دعم علوية', isDocumented: true },
-      { labelEn: 'Track Width', labelAr: 'عرض الجنزير', valueEn: '0.58 m', valueAr: '0.58 م', isDocumented: true },
+      { labelEn: 'Track Width', labelAr: 'عرض الجنزير', valueEn: '0.58 m (580 mm)', valueAr: '0.58 م (580 ملم)', isDocumented: true },
     ],
     relations: [
       { targetId: 'hull', relationEn: 'Bolts onto left lower hull suspension mounts', relationAr: 'تثبت على حوامل التعليق في الجانب الأيسر للبدن' },
       { targetId: 'transmission', relationEn: 'Rear sprocket driven by left final drive', relationAr: 'تُدار العجلة المسننة الخلفية بالنقل النهائي الأيسر' },
       { targetId: 'torsion-bars', relationEn: 'Sprung by transverse hull torsion bars', relationAr: 'مربوطة بقضبان الالتواء العرضية' },
+      { targetId: 'road-wheels', relationEn: 'Contains left road wheels, idler, sprocket & rollers', relationAr: 'تضم العجلات وعجلة التوجيه والدفع وبكرات الدعم اليسرى' },
+      { targetId: 'suspension-left', relationEn: 'Contains left swing arms & hydraulic shock absorbers', relationAr: 'تضم أذرع التعليق والمخمدات الهيدروليكية اليسرى' },
+      { targetId: 'track-assemblies', relationEn: 'Contains left articulated track loop', relationAr: 'تضم حلقة الجنزير المفصلي الأيسر' },
     ],
     explodeVec: [1.55, 0, 0],
     calloutOffset: [1.55, 0.55, 0.54],
+  },
+  {
+    id: 'road-wheels',
+    parentId: 'running-gear-left',
+    categoryId: 'cat-running-gear',
+    nameEn: 'Left Road Wheels, Idler, Sprocket & Rollers',
+    nameAr: 'عجلات السير والتوجيه والدفع وبكرات الإرجاع اليسرى',
+    overviewEn:
+      'Port-side stamped steel dual-dish road wheels with rubber tires, toothed rear drive sprocket, tensionable front idler wheel, and three upper support rollers.',
+    overviewAr:
+      'مجموعة الجانب الأيسر من عجلات السير المزدوجة الفولاذية بإطارات مطاطية، وعجلة الدفع الخلفية المسننة، وعجلة التوجيه الأمامية، وثلاث بكرات دعم علوية.',
+    functionEn:
+      'Supports vertical vehicle loads along the lower left track span, maintains track tension via the front idler, guides the upper return span, and engages track horns via sprocket teeth.',
+    functionAr:
+      'تتحمل الأحمال الرأسية على المسار الأيسر، وتحافظ على شد الجنزير عبر العجلة الأمامية، وتوجه المسار العلوي، وتعشق أسنان الدفع مع الجنزير.',
+    accuracy: 'documented',
+    accuracyNoteEn: '6-station spacing, stamped wheel geometry, and sprocket tooth engagement reflect T-90S configuration.',
+    accuracyNoteAr: 'تباعد المحطات الست وشكل العجلات وأسنان الدفع يعكس تكوين T-90S.',
+    specs: [
+      { labelEn: 'Road Wheels (Left Side)', labelAr: 'عجلات السير (الجانب الأيسر)', valueEn: '6 dual rubber-tired wheels', valueAr: '6 عجلات مزدوجة بإطارات مطاطية', isDocumented: true },
+      { labelEn: 'Drive Sprocket & Idler', labelAr: 'عجلتا الدفع والتوجيه', valueEn: 'Rear toothed sprocket + front idler + 3 rollers', valueAr: 'عجلة دفع خلفية مسننة + توجيه أمامية + 3 بكرات', isDocumented: true },
+      { labelEn: 'Bearing Load Rating', labelAr: 'قدرة تحمل المحامل', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
+    ],
+    relations: [
+      { targetId: 'track-assemblies', relationEn: 'Guides and drives left closed track belt loop', relationAr: 'توجه وتدير حلقة الجنزير الأيسر المغلقة' },
+      { targetId: 'suspension-left', relationEn: 'Mounted on left suspension swing arms', relationAr: 'مثبتة على أذرع التعليق المتأرجحة اليسرى' },
+    ],
+    explodeVec: [0.45, -0.1, 0],
+    calloutOffset: [1.58, 0.42, 1.46],
+  },
+  {
+    id: 'suspension-left',
+    parentId: 'running-gear-left',
+    categoryId: 'cat-running-gear',
+    nameEn: 'Left Suspension Arms & Hydraulic Dampers',
+    nameAr: 'أذرع التعليق والمخمدات الهيدروليكية اليسرى',
+    overviewEn:
+      'Six port-side trailing swing arms coupling the left road wheels to the transverse hull torsion bars, paired with hydraulic shock absorbers at stations 1, 2, and 6.',
+    overviewAr:
+      'ستة أذرع متأرجحة على الجانب الأيسر تربط عجلات السير اليسرى بقضبان الالتواء العرضية في البدن، مقترنة بمخمدات صدمات هيدروليكية في المحطات 1 و 2 و 6.',
+    functionEn:
+      'Transfers vertical wheel deflection into elastic twist of the hull torsion bars while hydraulic dampers suppress pitch oscillations on the left side.',
+    functionAr:
+      'تنقل انضغاط العجلات اليسرى إلى التواء مرن في قضبان البدن، بينما تخمد المخمدات الهيدروليكية اهتزازات التأرجح على الجانب الأيسر.',
+    accuracy: 'documented',
+    accuracyNoteEn: 'Swing-arm geometry and hydraulic damper stations (1, 2, 6) match documented T-90S suspension layout.',
+    accuracyNoteAr: 'توزيع الأذرع ومواقع المخمدات الهيدروليكية (1، 2، 6) تطابق التصميم الموثق لـ T-90S.',
+    specs: [
+      { labelEn: 'Swing Arms (Left Side)', labelAr: 'الأذرع المتأرجحة (الجانب الأيسر)', valueEn: '6 road-wheel stations', valueAr: '6 محطات لعجلات السير', isDocumented: true },
+      { labelEn: 'Hydraulic Dampers', labelAr: 'المخمدات الهيدروليكية', valueEn: 'Fitted at stations 1, 2, and 6', valueAr: 'مثبتة على المحطات 1 و 2 و 6', isDocumented: true },
+      { labelEn: 'Damper Valving Pressure', labelAr: 'ضغط صمامات المخمدات', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
+    ],
+    relations: [
+      { targetId: 'road-wheels', relationEn: 'Carries left road-wheel hubs and spindles', relationAr: 'تحمل محاور عجلات السير اليسرى' },
+      { targetId: 'torsion-bars', relationEn: 'Splined to transverse hull torsion bars', relationAr: 'معشقة مع قضبان الالتواء العرضية بالبدن' },
+    ],
+    explodeVec: [0.22, -0.08, 0],
+    calloutOffset: [1.14, 0.58, 1.46],
+  },
+  {
+    id: 'track-assemblies',
+    parentId: 'running-gear-left',
+    categoryId: 'cat-running-gear',
+    nameEn: 'Left Double-Pin Articulated Track Loop',
+    nameAr: 'مجموعة الجنزير المفصلي الأيسر',
+    overviewEn:
+      'Continuous port-side loop of articulated steel track links with rubber-bushed pins wrapping coherently around the left idler, 6 road wheels, return rollers, and drive sprocket.',
+    overviewAr:
+      'حلقة متصلة على الجانب الأيسر من وصلات الجنزير الفولاذية المفصلية المبطنة بالمطاط، تلتف بانسيابية حول عجلة التوجيه اليسرى والعجلات الست وبكرات الدعم وعجلة الدفع.',
+    functionEn:
+      'Creates a continuous ground-engaging tread surface on the left side that reduces ground pressure and transmits tractive force without slipping.',
+    functionAr:
+      'تشكل سطح تماس مستمراً مع الأرض على الجانب الأيسر يقلل الضغط النوعي وينقل قوة الجر بكفاءة.',
+    accuracy: 'illustrative',
+    accuracyNoteEn: 'Continuous tangent loop geometry (96 representative links) follows true wheel envelope; individual link pin bushings are simplified.',
+    accuracyNoteAr: 'المسار المماس المغلق (96 وصلة تمثيلية) يتبع المحيط الفعلي للعجلات؛ تفاصيل المسامير الداخلية مبسطة.',
+    specs: [
+      { labelEn: 'Track Type', labelAr: 'نوع الجنزير', valueEn: 'Double-pin RMSh / rubber-bushed steel', valueAr: 'فولاذي ثنائي المسامير بجلب مطاطية', isDocumented: true },
+      { labelEn: 'Track Width', labelAr: 'العرض', valueEn: '0.58 m (580 mm)', valueAr: '0.58 م (580 ملم)', isDocumented: true },
+    ],
+    relations: [
+      { targetId: 'road-wheels', relationEn: 'Engages left drive sprocket teeth and wheel paths', relationAr: 'يتعشق مع أسنان الدفع ومسار العجلات اليسرى' },
+      { targetId: 'hull-side-skirts', relationEn: 'Upper left span runs beneath left side skirts', relationAr: 'يمر مساره العلوي الأيسر أسفل التنانير الجانبية' },
+    ],
+    explodeVec: [0.75, -0.25, 0],
+    calloutOffset: [1.45, 0.12, -0.4],
   },
   {
     id: 'running-gear-right',
@@ -862,114 +955,147 @@ export const ASSEMBLY_METADATA: AssemblyMetadata[] = [
     nameEn: 'Right Running Gear Assembly',
     nameAr: 'مجموعة الحركة والتعليق اليمنى',
     overviewEn:
-      'Complete starboard-side mobility assembly mirroring the left track run with 6 dual road wheels, front idler, rear drive sprocket, and 3 support rollers.',
+      'Complete starboard-side mobility assembly mirroring the left track run with 6 dual rubber-tired road wheels, front idler, rear drive sprocket, 3 support rollers, suspension arms with hydraulic dampers, and articulated track loop.',
     overviewAr:
-      'مجموعة الحركة الكاملة على الجانب الأيمن، وتشمل 6 عجلات سير مزدوجة، وعجلة توجيه أمامية، وعجلة دفع خلفية، و3 بكرات دعم، وجنزيراً متصلاً.',
+      'مجموعة الحركة الكاملة على الجانب الأيمن، وتشمل 6 عجلات سير مزدوجة بإطارات مطاطية، وعجلة توجيه أمامية، وعجلة دفع خلفية، و3 بكرات دعم، وأذرع تعليق بمخمدات هيدروليكية، وجنزيراً مفصلياً متصلاً.',
     functionEn:
-      'Works differentially with the left running gear for straight-line propulsion and skid-steering maneuvers.',
+      'Works differentially with the left running gear for straight-line propulsion and skid-steering maneuvers while carrying half of the approx. 46.5-tonne vehicle load.',
     functionAr:
-      'تعمل تفاضلياً مع مجموعة الحركة اليسرى لتوفير الدفع المستقيم والمناورة بالانزلاق.',
+      'تعمل تفاضلياً مع مجموعة الحركة اليسرى لتوفير الدفع المستقيم والمناورة بالانزلاق مع تحمل نصف كتلة المركبة البالغة نحو 46.5 طن.',
     accuracy: 'documented',
     accuracyNoteEn: '6-wheel layout, rear sprocket drive, and 3 return rollers reflect documented T-90S running gear.',
     accuracyNoteAr: 'تخطيط العجلات الست والدفع الخلفي وبكرات الإرجاع الثلاث موثق تماماً في T-90S.',
     specs: [
       { labelEn: 'Road Wheels (Right Side)', labelAr: 'عجلات السير (الجانب الأيمن)', valueEn: '6 dual rubber-tired wheels', valueAr: '6 عجلات مزدوجة بإطارات مطاطية', isDocumented: true },
       { labelEn: 'Support Rollers', labelAr: 'بكرات دعم الجنزير', valueEn: '3 upper return rollers', valueAr: '3 بكرات دعم علوية', isDocumented: true },
-      { labelEn: 'Track Width', labelAr: 'عرض الجنزير', valueEn: '0.58 m', valueAr: '0.58 م', isDocumented: true },
+      { labelEn: 'Track Width', labelAr: 'عرض الجنزير', valueEn: '0.58 m (580 mm)', valueAr: '0.58 م (580 ملم)', isDocumented: true },
     ],
     relations: [
       { targetId: 'hull', relationEn: 'Bolts onto right lower hull suspension mounts', relationAr: 'تثبت على حوامل التعليق في الجانب الأيمن للبدن' },
       { targetId: 'transmission', relationEn: 'Rear sprocket driven by right final drive', relationAr: 'تُدار العجلة المسننة الخلفية بالنقل النهائي الأيمن' },
       { targetId: 'torsion-bars', relationEn: 'Sprung by transverse hull torsion bars', relationAr: 'مربوطة بقضبان الالتواء العرضية' },
+      { targetId: 'road-wheels-right', relationEn: 'Contains right road wheels, idler, sprocket & rollers', relationAr: 'تضم العجلات وعجلة التوجيه والدفع وبكرات الدعم اليمنى' },
+      { targetId: 'suspension-right', relationEn: 'Contains right swing arms & hydraulic shock absorbers', relationAr: 'تضم أذرع التعليق والمخمدات الهيدروليكية اليمنى' },
+      { targetId: 'track-assemblies-right', relationEn: 'Contains right articulated track loop', relationAr: 'تضم حلقة الجنزير المفصلي الأيمن' },
     ],
     explodeVec: [-1.55, 0, 0],
     calloutOffset: [-1.55, 0.55, 0.54],
   },
   {
-    id: 'road-wheels',
-    parentId: 'running-gear-left',
+    id: 'road-wheels-right',
+    parentId: 'running-gear-right',
     categoryId: 'cat-running-gear',
-    nameEn: 'Dual Road Wheels, Idlers & Sprockets',
-    nameAr: 'عجلات السير المزدوجة وعجلات التوجيه والدفع',
+    nameEn: 'Right Road Wheels, Idler, Sprocket & Rollers',
+    nameAr: 'عجلات السير والتوجيه والدفع وبكرات الإرجاع اليمنى',
     overviewEn:
-      'Stamped steel dual-dish road wheels with rubber tires, toothed rear drive sprockets, and tensionable front idler wheels.',
+      'Starboard-side stamped steel dual-dish road wheels with rubber tires, toothed rear drive sprocket, tensionable front idler wheel, and three upper support rollers.',
     overviewAr:
-      'عجلات سير مزدوجة من الفولاذ المختوم بإطارات مطاطية، وعجلات دفع خلفية مسننة، وعجلات توجيه أمامية قابلة للشد.',
+      'مجموعة الجانب الأيمن من عجلات السير المزدوجة الفولاذية بإطارات مطاطية، وعجلة الدفع الخلفية المسننة، وعجلة التوجيه الأمامية، وثلاث بكرات دعم علوية.',
     functionEn:
-      'Supports vertical vehicle loads along the lower track span, maintains track tension via the front idler, and engages track horns via sprocket teeth.',
+      'Supports vertical vehicle loads along the lower right track span, maintains track tension via the front idler, guides the upper return span, and engages track horns via sprocket teeth.',
     functionAr:
-      'تتحمل الأحمال الرأسية على المسار السفلي، وتحافظ على شد الجنزير عبر العجلة الأمامية، وتعشق أسنان الدفع مع الجنزير.',
+      'تتحمل الأحمال الرأسية على المسار الأيمن، وتحافظ على شد الجنزير عبر العجلة الأمامية، وتوجه المسار العلوي، وتعشق أسنان الدفع مع الجنزير.',
     accuracy: 'documented',
     accuracyNoteEn: '6-station spacing, stamped wheel geometry, and sprocket tooth engagement reflect T-90S configuration.',
     accuracyNoteAr: 'تباعد المحطات الست وشكل العجلات وأسنان الدفع يعكس تكوين T-90S.',
     specs: [
-      { labelEn: 'Total Road Wheels', labelAr: 'إجمالي عجلات السير', valueEn: '12 dual wheels (6 per side)', valueAr: '12 عجلة مزدوجة (6 لكل جانب)', isDocumented: true },
-      { labelEn: 'Drive Sprocket Location', labelAr: 'موقع عجلة الدفع', valueEn: 'Rear-mounted toothed sprocket', valueAr: 'خلفية مسننة', isDocumented: true },
+      { labelEn: 'Road Wheels (Right Side)', labelAr: 'عجلات السير (الجانب الأيمن)', valueEn: '6 dual rubber-tired wheels', valueAr: '6 عجلات مزدوجة بإطارات مطاطية', isDocumented: true },
+      { labelEn: 'Drive Sprocket & Idler', labelAr: 'عجلتا الدفع والتوجيه', valueEn: 'Rear toothed sprocket + front idler + 3 rollers', valueAr: 'عجلة دفع خلفية مسننة + توجيه أمامية + 3 بكرات', isDocumented: true },
       { labelEn: 'Bearing Load Rating', labelAr: 'قدرة تحمل المحامل', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
-      { targetId: 'track-assemblies', relationEn: 'Guides and drives closed track belt loop', relationAr: 'توجه وتدير حلقة الجنزير المغلقة' },
-      { targetId: 'torsion-bars', relationEn: 'Mounted on swing arms coupled to torsion bars', relationAr: 'مثبتة على أذرع متأرجحة متصلة بقضبان الالتواء' },
+      { targetId: 'track-assemblies-right', relationEn: 'Guides and drives right closed track belt loop', relationAr: 'توجه وتدير حلقة الجنزير الأيمن المغلقة' },
+      { targetId: 'suspension-right', relationEn: 'Mounted on right suspension swing arms', relationAr: 'مثبتة على أذرع التعليق المتأرجحة اليمنى' },
     ],
-    explodeVec: [0.45, -0.1, 0],
-    calloutOffset: [1.58, 0.42, 1.46],
+    explodeVec: [-0.45, -0.1, 0],
+    calloutOffset: [-1.58, 0.42, 1.46],
   },
   {
-    id: 'track-assemblies',
-    parentId: 'running-gear-left',
+    id: 'suspension-right',
+    parentId: 'running-gear-right',
     categoryId: 'cat-running-gear',
-    nameEn: 'Double-Pin Articulated Track Loop',
-    nameAr: 'حزام الجنزير المفصلي ثنائي المسامير',
+    nameEn: 'Right Suspension Arms & Hydraulic Dampers',
+    nameAr: 'أذرع التعليق والمخمدات الهيدروليكية اليمنى',
     overviewEn:
-      'Continuous loop of articulated steel track links with rubber-bushed pins wrapping coherently around the idler, 6 road wheels, return rollers, and drive sprocket.',
+      'Six starboard-side trailing swing arms coupling the right road wheels to the transverse hull torsion bars, paired with hydraulic shock absorbers at stations 1, 2, and 6.',
     overviewAr:
-      'حلقة متصلة من وصلات الجنزير الفولاذية المفصلية المبطنة بالمطاط، تلتف بانسيابية حول عجلة التوجيه والعجلات الست وبكرات الدعم وعجلة الدفع.',
+      'ستة أذرع متأرجحة على الجانب الأيمن تربط عجلات السير اليمنى بقضبان الالتواء العرضية في البدن، مقترنة بمخمدات صدمات هيدروليكية في المحطات 1 و 2 و 6.',
     functionEn:
-      'Creates a continuous ground-engaging tread surface that reduces ground pressure and transmits tractive force without slipping.',
+      'Transfers vertical wheel deflection into elastic twist of the hull torsion bars while hydraulic dampers suppress pitch oscillations on the right side.',
     functionAr:
-      'تشكل سطح تماس مستمراً مع الأرض يقلل الضغط النوعي وينقل قوة الجر بكفاءة.',
-    accuracy: 'illustrative',
-    accuracyNoteEn: 'Continuous tangent loop geometry follows true wheel envelope; individual link pin bushings are simplified.',
-    accuracyNoteAr: 'المسار المماس المغلق يتبع المحيط الفعلي للعجلات؛ تفاصيل المسامير الداخلية مبسطة.',
+      'تنقل انضغاط العجلات اليمنى إلى التواء مرن في قضبان البدن، بينما تخمد المخمدات الهيدروليكية اهتزازات التأرجح على الجانب الأيمن.',
+    accuracy: 'documented',
+    accuracyNoteEn: 'Swing-arm geometry and hydraulic damper stations (1, 2, 6) match documented T-90S suspension layout.',
+    accuracyNoteAr: 'توزيع الأذرع ومواقع المخمدات الهيدروليكية (1، 2، 6) تطابق التصميم الموثق لـ T-90S.',
     specs: [
-      { labelEn: 'Track Type', labelAr: 'نوع الجنزير', valueEn: 'Double-pin RMSh / rubber-bushed steel', valueAr: 'فولاذي ثنائي المسامير بجلب مطاطية', isDocumented: true },
-      { labelEn: 'Track Width', labelAr: 'العرض', valueEn: '0.58 m', valueAr: '0.58 م', isDocumented: true },
+      { labelEn: 'Swing Arms (Right Side)', labelAr: 'الأذرع المتأرجحة (الجانب الأيمن)', valueEn: '6 road-wheel stations', valueAr: '6 محطات لعجلات السير', isDocumented: true },
+      { labelEn: 'Hydraulic Dampers', labelAr: 'المخمدات الهيدروليكية', valueEn: 'Fitted at stations 1, 2, and 6', valueAr: 'مثبتة على المحطات 1 و 2 و 6', isDocumented: true },
+      { labelEn: 'Damper Valving Pressure', labelAr: 'ضغط صمامات المخمدات', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
-      { targetId: 'road-wheels', relationEn: 'Engages drive sprocket teeth and wheel paths', relationAr: 'يتعشق مع أسنان الدفع ومسار العجلات' },
-      { targetId: 'hull-side-skirts', relationEn: 'Upper span runs beneath side skirts', relationAr: 'يمر مساره العلوي أسفل التنانير الجانبية' },
+      { targetId: 'road-wheels-right', relationEn: 'Carries right road-wheel hubs and spindles', relationAr: 'تحمل محاور عجلات السير اليمنى' },
+      { targetId: 'torsion-bars', relationEn: 'Splined to transverse hull torsion bars', relationAr: 'معشقة مع قضبان الالتواء العرضية بالبدن' },
     ],
-    explodeVec: [0.75, -0.25, 0],
-    calloutOffset: [1.45, 0.12, -0.4],
+    explodeVec: [-0.22, -0.08, 0],
+    calloutOffset: [-1.14, 0.58, 1.46],
+  },
+  {
+    id: 'track-assemblies-right',
+    parentId: 'running-gear-right',
+    categoryId: 'cat-running-gear',
+    nameEn: 'Right Double-Pin Articulated Track Loop',
+    nameAr: 'مجموعة الجنزير المفصلي الأيمن',
+    overviewEn:
+      'Continuous starboard-side loop of articulated steel track links with rubber-bushed pins wrapping coherently around the right idler, 6 road wheels, return rollers, and drive sprocket.',
+    overviewAr:
+      'حلقة متصلة على الجانب الأيمن من وصلات الجنزير الفولاذية المفصلية المبطنة بالمطاط، تلتف بانسيابية حول عجلة التوجيه اليمنى والعجلات الست وبكرات الدعم وعجلة الدفع.',
+    functionEn:
+      'Creates a continuous ground-engaging tread surface on the right side that reduces ground pressure and transmits tractive force without slipping.',
+    functionAr:
+      'تشكل سطح تماس مستمراً مع الأرض على الجانب الأيمن يقلل الضغط النوعي وينقل قوة الجر بكفاءة.',
+    accuracy: 'illustrative',
+    accuracyNoteEn: 'Continuous tangent loop geometry (96 representative links) follows true wheel envelope; individual link pin bushings are simplified.',
+    accuracyNoteAr: 'المسار المماس المغلق (96 وصلة تمثيلية) يتبع المحيط الفعلي للعجلات؛ تفاصيل المسامير الداخلية مبسطة.',
+    specs: [
+      { labelEn: 'Track Type', labelAr: 'نوع الجنزير', valueEn: 'Double-pin RMSh / rubber-bushed steel', valueAr: 'فولاذي ثنائي المسامير بجلب مطاطية', isDocumented: true },
+      { labelEn: 'Track Width', labelAr: 'العرض', valueEn: '0.58 m (580 mm)', valueAr: '0.58 م (580 ملم)', isDocumented: true },
+    ],
+    relations: [
+      { targetId: 'road-wheels-right', relationEn: 'Engages right drive sprocket teeth and wheel paths', relationAr: 'يتعشق مع أسنان الدفع ومسار العجلات اليمنى' },
+      { targetId: 'hull-side-skirts', relationEn: 'Upper right span runs beneath right side skirts', relationAr: 'يمر مساره العلوي الأيمن أسفل التنانير الجانبية' },
+    ],
+    explodeVec: [-0.75, -0.25, 0],
+    calloutOffset: [-1.45, 0.12, -0.4],
   },
   {
     id: 'torsion-bars',
     parentId: 'hull',
     categoryId: 'cat-running-gear',
-    nameEn: 'Torsion-Bar Suspension & Shock Absorbers',
-    nameAr: 'نظام التعليق بقضبان الالتواء والمخمدات الهيدروليكية',
+    nameEn: 'Transverse Torsion-Bar Springs (Hull Floor)',
+    nameAr: 'قضبان الالتواء العرضية (أرضية البدن)',
     overviewEn:
-      'Six transverse high-strength torsion bars running across the lower hull floor, paired with swing arms and hydraulic shock absorbers on stations 1, 2, and 6.',
+      'Six pairs of transverse high-strength torsion bars running across the lower hull floor to spring the left and right swing-arm suspension assemblies.',
     overviewAr:
-      'ستة أزواج من قضبان الالتواء العرضية الممتدة عبر أرضية البدن، مقترنة بأذرع متأرجحة ومخمدات صدمات هيدروليكية على المحطات 1 و 2 و 6.',
+      'ستة أزواج من قضبان الالتواء العرضية الممتدة عبر أرضية البدن السفلي لتوفير المرونة لأذرع التعليق اليسرى واليمنى.',
     functionEn:
-      'Twists elastically as each road wheel traverses uneven terrain, absorbing impact energy while hydraulic dampers suppress hull pitch oscillations.',
+      'Twists elastically as each road wheel traverses uneven terrain, absorbing impact energy inside the hull floor.',
     functionAr:
-      'تلتوي مرونياً عند مرور العجلات فوق التضاريس، بينما تخمد المخمدات الهيدروليكية اهتزازات التأرجح الطولي للبدن.',
+      'تلتوي مرونياً عند مرور عجلات السير فوق التضاريس غير المستوية، مما يمتص طاقة الصدمات داخل أرضية البدن.',
     accuracy: 'documented',
-    accuracyNoteEn: 'Torsion-bar arrangement and hydraulic damper stations (1, 2, 6) match documented T-90S suspension layout.',
-    accuracyNoteAr: 'توزيع قضبان الالتواء ومواقع المخمدات الهيدروليكية (1، 2، 6) تطابق التصميم الموثق لـ T-90S.',
+    accuracyNoteEn: 'Transverse hull torsion-bar arrangement (6 stations per side) matches documented T-90S suspension architecture.',
+    accuracyNoteAr: 'توزيع قضبان الالتواء العرضية في البدن (6 محطات لكل جانب) يطابق التصميم الموثق لـ T-90S.',
     specs: [
       { labelEn: 'Spring Type', labelAr: 'نوع النابض', valueEn: 'Transverse torsion bars (6 stations/side)', valueAr: 'قضبان التواء عرضية (6 محطات/جانب)', isDocumented: true },
-      { labelEn: 'Hydraulic Dampers', labelAr: 'المخمدات الهيدروليكية', valueEn: 'Fitted at stations 1, 2, and 6', valueAr: 'مثبتة على المحطات 1 و 2 و 6', isDocumented: true },
+      { labelEn: 'Hydraulic Damper Stations', labelAr: 'مواقع المخمدات الهيدروليكية', valueEn: 'Stations 1, 2, and 6 (on side arms)', valueAr: 'المحطات 1 و 2 و 6 (على الأذرع الجانبية)', isDocumented: true },
       { labelEn: 'Bar Spring Rate / Metallurgy', labelAr: 'معامل الالتواء والسبائك', valueEn: 'Not documented', valueAr: 'غير موثق', isDocumented: false },
     ],
     relations: [
-      { targetId: 'road-wheels', relationEn: 'Couples road wheel swing arms to hull floor', relationAr: 'يربط أذرع عجلات السير بأرضية البدن' },
-      { targetId: 'hull', relationEn: 'Anchored into opposite lower hull side sockets', relationAr: 'يثبت في تجاويف الجانب المقابل للبدن' },
+      { targetId: 'hull', relationEn: 'Anchored into opposite lower hull floor sockets', relationAr: 'مثبتة في تجاويف أرضية البدن السفلي' },
+      { targetId: 'suspension-left', relationEn: 'Couples to left swing arms and dampers', relationAr: 'ترتبط بأذرع التعليق والمخمدات اليسرى' },
+      { targetId: 'suspension-right', relationEn: 'Couples to right swing arms and dampers', relationAr: 'ترتبط بأذرع التعليق والمخمدات اليمنى' },
     ],
     explodeVec: [0, -0.75, 0],
-    calloutOffset: [0.8, 0.42, 0.54],
+    calloutOffset: [0, 0.5, 0.54],
   },
 ];
 

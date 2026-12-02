@@ -955,6 +955,7 @@ export function buildT90SModel(
   // =========================================================================
   const rgLeftGroup = makeAssemblyGroup('running-gear-left', rootGroup);
   const roadWheelsGroup = makeAssemblyGroup('road-wheels', rgLeftGroup);
+  const suspensionLeftGroup = makeAssemblyGroup('suspension-left', rgLeftGroup);
   const tracksGroup = makeAssemblyGroup('track-assemblies', rgLeftGroup);
   buildRunningGearSide(
     'left',
@@ -965,41 +966,49 @@ export function buildT90SModel(
   );
 
   const rgRightGroup = makeAssemblyGroup('running-gear-right', rootGroup);
+  const roadWheelsRightGroup = makeAssemblyGroup('road-wheels-right', rgRightGroup);
+  const suspensionRightGroup = makeAssemblyGroup('suspension-right', rgRightGroup);
+  const tracksRightGroup = makeAssemblyGroup('track-assemblies-right', rgRightGroup);
   buildRunningGearSide(
     'right',
-    getPalette('running-gear-right'),
-    getPalette('running-gear-right'),
-    rgRightGroup,
-    rgRightGroup
+    getPalette('road-wheels-right'),
+    getPalette('track-assemblies-right'),
+    roadWheelsRightGroup,
+    tracksRightGroup
   );
 
-  // Transverse torsion bars + swing arms + hydraulic shock absorbers (stations 1, 2, 6)
+  // Transverse torsion bars anchored to hull + symmetric left/right swing arms & hydraulic shock absorbers
   const torsionGroup = makeAssemblyGroup('torsion-bars', hullGroup);
   {
-    const p = getPalette('torsion-bars');
+    const pTorsion = getPalette('torsion-bars');
+    const pSuspLeft = getPalette('suspension-left');
+    const pSuspRight = getPalette('suspension-right');
     const wheelZs = [2.38, 1.46, 0.54, -0.38, -1.30, -2.22];
     for (let i = 0; i < wheelZs.length; i++) {
       const wz = wheelZs[i];
       // Transverse torsion bar spanning hull floor
       const bar = new THREE.Mesh(
         new THREE.CylinderGeometry(0.032, 0.032, 2.12, 10).rotateZ(Math.PI / 2),
-        p.machinedSteel
+        pTorsion.machinedSteel
       );
       bar.position.set(0, 0.50, wz + 0.22);
       torsionGroup.add(bar);
 
-      for (const side of [-1, 1]) {
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.34), p.armorDark);
+      // Left (+1) and Right (-1) swing arms and hydraulic shock absorbers (stations 1, 2, 6)
+      for (const side of [-1, 1] as const) {
+        const targetGroup = side === 1 ? suspensionLeftGroup : suspensionRightGroup;
+        const pSide = side === 1 ? pSuspLeft : pSuspRight;
+
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.34), pSide.armorDark);
         arm.position.set(side * 1.12, 0.45, wz + 0.11);
         arm.rotation.x = 0.35;
-        torsionGroup.add(arm);
+        targetGroup.add(arm);
 
-        // Hydraulic shock absorbers on stations 1 (idx 0), 2 (idx 1), 6 (idx 5)
         if (i === 0 || i === 1 || i === 5) {
-          const shock = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.42, 10), p.accentOrange);
+          const shock = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.42, 10), pSide.accentOrange);
           shock.position.set(side * 1.14, 0.64, wz + 0.12);
           shock.rotation.x = -0.38;
-          torsionGroup.add(shock);
+          targetGroup.add(shock);
         }
       }
     }
@@ -1033,9 +1042,13 @@ export function buildT90SModel(
     ['transmission', transmissionGroup],
     ['cooling', coolingGroup],
     ['running-gear-left', rgLeftGroup],
-    ['running-gear-right', rgRightGroup],
     ['road-wheels', roadWheelsGroup],
+    ['suspension-left', suspensionLeftGroup],
     ['track-assemblies', tracksGroup],
+    ['running-gear-right', rgRightGroup],
+    ['road-wheels-right', roadWheelsRightGroup],
+    ['suspension-right', suspensionRightGroup],
+    ['track-assemblies-right', tracksRightGroup],
     ['torsion-bars', torsionGroup],
   ];
 
